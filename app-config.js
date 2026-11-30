@@ -2,11 +2,11 @@ window.tosAllInOneConfig = {
     productId: "veilwatch",
     productName: "Veilwatch",
     shortName: "Veilwatch",
-    version: "1.1.0",
+    version: "1.26.9",
     maturity: "Development",
     userDataSchema: 1,
     settingsSchema: 2,
-    backupSchema: 1,
+    backupSchema: 2,
     storageNamespace: "tos-all-in-one",
     defaultRoute: "home",
     routes: [

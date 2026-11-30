@@ -77,6 +77,13 @@
             target: { url: "https://theotherside-game.fandom.com/wiki/The_Other_Side_Wiki" }
         }));
 
+        items.push(makeItem({
+            id: "field:speed-guide", filterType: "reference", group: "Field Tools",
+            title: "Ghost Speed Audio Guide", subtitle: "Uncalibrated cadence practice",
+            body: "Tap BPM, median intervals, compare neutral practice rhythms, base and line of sight speed references.",
+            aliases: ["footsteps", "metronome", "tap tempo", "cadence", "BPM"],
+            target: { route: "field-tools", action: "speed-guide" }
+        }));
         if (!knowledge) return Object.freeze(items);
 
         (knowledge.ghosts || []).forEach((ghost) => {
@@ -87,6 +94,8 @@
                 title: ghost.name,
                 subtitle: (ghost.ev || []).join(" · "),
                 body: searchableText([
+                    ...(window.veilwatchGhostProfiles?.get(ghost.name)?.behaviors || []),
+                    ...(window.veilwatchGhostProfiles?.get(ghost.name)?.stats || []).flatMap(stat => [stat.label, stat.value]),
                     ghost.lore,
                     ghost.desc,
                     ghost.tags,
@@ -102,6 +111,20 @@
                 ]),
                 aliases: ["ghost", "entity", "encyclopedia"],
                 target: { route: "encyclopedia", ghost: ghost.name }
+            }));
+        });
+
+        // Character results are references, never species or deduction candidates.
+        (window.veilwatchCharacters?.records || []).forEach(record => {
+            items.push(makeItem({
+                id: `character:${record.id}`,
+                filterType: "reference",
+                group: "Characters & Appearances",
+                title: record.name,
+                subtitle: record.locations.join(" · "),
+                body: searchableText([record.artifacts, record.observations?.normal, record.observations?.alternates]),
+                aliases: ["character", "appearance", "artifact", "iblis shapeshifting"],
+                target: { route: "reference", view: `character:${record.id}` }
             }));
         });
 
@@ -145,7 +168,7 @@
                 filterType: "reference",
                 group: "Spirit Box",
                 title: "Spirit Box Phrases",
-                subtitle: `${knowledge.spiritBox.phrases?.length || 0} canonical phrases`,
+                subtitle: `${window.veilwatchAudioReference?.phrases.length || knowledge.spiritBox.phrases?.length || 0} phrases`,
                 body: (knowledge.spiritBox.phrases || []).join(" "),
                 aliases: ["spirit box", "audio phrases", ...(knowledge.spiritBox.phrases || [])],
                 target: { route: "reference", view: "spirit-box" }
@@ -162,6 +185,42 @@
                 target: { route: "reference", view: "spirit-box" }
             }));
         }
+
+        (window.veilwatchAudioReference?.phrases || []).forEach((entry, index) => {
+            items.push(makeItem({
+                id: `phrase:${index}`, filterType: "reference", group: "Spirit Box",
+                title: entry.text, subtitle: "Spirit Box phrase",
+                aliases: ["spirit box", "phrase"], target: { route: "reference", view: "spirit-box", phrase: entry.text }
+            }));
+        });
+        (window.veilwatchAudioReference?.records || []).forEach(entry => {
+            items.push(makeItem({
+                id: `sound:${entry.id}`, filterType: "reference", group: "Sound Library",
+                title: entry.name, subtitle: entry.group, body: "Sound reference",
+                aliases: ["audio", "sound library"], target: { route: "reference", view: `sound:${entry.id}` }
+            }));
+        });
+
+        (window.veilwatchMechanics?.records || []).forEach(record => {
+            const event = ["Sound cue", "Interaction", "Manifestation"].includes(record.group);
+            items.push(makeItem({
+                id: `mechanic:${record.id}`, filterType: "reference", group: record.group,
+                title: record.name, subtitle: record.group,
+                body: event ? "Encounter reference; details behind spoiler disclosure." : ["Tarot cards", "Hanged Man effects"].includes(record.group) ? "Tarot and respawn reference." : record.summary,
+                aliases: ["mechanics", record.group], target: { route: "reference", view: `mechanic:${record.id}` }
+            }));
+        });
+
+        // Equipment descriptions are reference results, not live shop records.
+        (window.veilwatchEquipment?.records || []).forEach(record => {
+            items.push(makeItem({
+                id: `equipment:${record.id}`, filterType: "reference", group: "Equipment",
+                title: record.name, subtitle: `${record.group} · Operating reference`,
+                body: [record.purpose, record.operation, record.limits].join(" "),
+                aliases: [...record.aliases, ...record.evidence, "equipment"],
+                target: { route: "reference", view: `equipment:${record.id}` }
+            }));
+        });
 
         (knowledge.cleansing?.fieldNotes || []).forEach((group, index) => {
             const equipment = /Affixer|Scan Status|System, Logic/i.test(group.title);
@@ -203,7 +262,23 @@
             }));
         }
 
-        (knowledge.locations || []).forEach((location) => {
+        const locationApi = window.veilwatchLocations;
+        if (locationApi) {
+            locationApi.locations.forEach(record => items.push(makeItem({
+                id: `location:${record.legacy}`, filterType: "location", group: "Locations",
+                title: record.name, subtitle: record.training ? "Training location" : "Contract location",
+                body: "Location guide; availability may vary.",
+                aliases: [record.legacy, "location", "map", "maps"],
+                target: { route: "reference", view: `location:${record.id}` }
+            })));
+            locationApi.artifacts.forEach(record => items.push(makeItem({
+                id: `artifact:${record.id}`, filterType: "reference", group: "Ethereal Artifacts",
+                title: record.name, subtitle: record.characterName,
+                body: "Associated object; exact spawn position unknown.",
+                aliases: ["artifact", "cleanse", ...record.locationIds.map(id => locationApi.getLocation(id).name)],
+                target: { route: "reference", view: `artifact:${record.id}` }
+            })));
+        } else (knowledge.locations || []).forEach((location) => {
             items.push(makeItem({
                 id: `location:${location}`,
                 filterType: "location",

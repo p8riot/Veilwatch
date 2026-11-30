@@ -2815,7 +2815,38 @@ These rules intentionally appear later so they can override base rules.
     color:inherit;
     text-align:center;
 }
-    </style>
+    /* Candidate review uses the existing focus-trapped details dialog. */
+.candidate-review-row {
+    margin-block: 6px;
+}
+.candidate-review-row .beta-btn {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    text-align: left;
+}
+.candidate-review-summary {
+    font-size: 0.82em;
+    color: var(--text-muted);
+}
+.candidate-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+.candidate-detail-actions .beta-btn, #btnCandidateReview {
+    min-height: 44px;
+}
+.candidate-review-row .beta-btn:focus-visible, .candidate-detail-actions .beta-btn:focus-visible, #btnCandidateReview:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+</style>
 </head>
 <body>
 
@@ -2936,10 +2967,12 @@ These rules intentionally appear later so they can override base rules.
                         <div class="behavior-control">
                             <div class="behavior-control-label">LOS Speed</div>
                             <button type="button" class="toggle-box losspeed" id="btn-losspeed" data-state="0" data-max="6" onclick="cycleState(this)" aria-label="LOS Speed: Cleared"><span class="toggle-label">Clear</span></button>
+                            <button type="button" id="footLosShortcut" class="foot-shortcut" aria-label="Open LOS footstep audio">♫ Audio</button>
                         </div>
                         <div class="behavior-control">
                             <div class="behavior-control-label">Base Speed</div>
                             <button type="button" class="toggle-box bspeed" id="btn-bspeed" data-state="0" data-max="4" onclick="cycleState(this)" aria-label="Base Speed: Cleared"><span class="toggle-label">Clear</span></button>
+                            <button type="button" id="footBaseShortcut" class="foot-shortcut" aria-label="Open base footstep audio">♫ Audio</button>
                         </div>
 
                         <div class="behavior-control">
@@ -2991,6 +3024,7 @@ These rules intentionally appear later so they can override base rules.
                     <button id="btnUndo" class="beta-btn" type="button" onclick="undoLastAction()" disabled hidden>Undo</button>
                     <button id="btnBestTest" class="beta-btn" type="button" onclick="toggleBestNextTests()">Best Test</button>
                     <button id="btnCompare" class="beta-btn" type="button" onclick="openComparison()">Compare</button>
+                    <button id="btnCandidateReview" class="beta-btn" type="button" onclick="openCandidateReview()">Why These Ghosts?</button>
                     <button id="btnHistory" class="beta-btn" type="button" onclick="toggleHistoryPanel()" hidden>History</button>
                 </div>
                 <div id="betaAssistantNext" class="beta-assistant-next"></div>
@@ -3006,6 +3040,7 @@ These rules intentionally appear later so they can override base rules.
             <div class="reference-header" id="referenceSection">
                 <div class="reference-section-title">Paranormal Tracker Tools</div>
                 <div class="ref-toggle-container">
+                    <button type="button" id="footOpen" class="ref-mode-btn">Footstep Audio</button><button type="button" id="footTapOpen" class="ref-mode-btn">Tap to Measure BPM</button>
                     <button id="ref-btn-tabs" class="ref-mode-btn active" onclick="setRefMode('tabs')">Tabs View</button>
                     <button id="ref-btn-all" class="ref-mode-btn" onclick="setRefMode('all')">Expand All</button>
                     <button id="ref-btn-collapse" class="ref-mode-btn secondary-toggle" onclick="toggleReferenceWorkspace()" aria-expanded="true">Hide</button>
@@ -4722,6 +4757,22 @@ These rules intentionally appear later so they can override base rules.
             return `${value}${isStarred(ghost, key) ? '*' : ''}`;
         }
 
+        function ghostFootstepButtons(ghost) {
+            if (ghost.name === 'Wraith') return '';
+            const buttons = [];
+            for (const mode of ['base','los']) {
+                const profile = ghost.speedProfile?.[mode];
+                const fallback = SPEED_CONFIG[mode][mode==='base'?ghost.speed:ghost.losspeed]?.cmps;
+                const entries = profile?.conditions || [{cmps:profile?.cmps ?? fallback}];
+                for (const entry of entries) {
+                    if (!Number.isFinite(entry.cmps)) continue;
+                    const label = `${mode==='base'?'Base':'LOS'} ${entry.label ? entry.label+' ' : ''}${cmpsToMps(entry.cmps)}`;
+                    buttons.push(`<button type="button" class="foot-shortcut" data-foot-speed="${entry.cmps}" data-foot-mode="${mode}" aria-label="Play ${escapeHTML(label)} practice footsteps">▶ ${escapeHTML(label)}</button>`);
+                }
+            }
+            return buttons.length ? `<div class="foot-candidate-actions">${buttons.join('')}</div>` : '';
+        }
+
         function getBaseSpeedDisplay(ghost) {
             const entry = SPEED_CONFIG.base[ghost.speed];
             const label = starredLabel(ghost, 'speed', ghost.speed);
@@ -5428,6 +5479,7 @@ These rules intentionally appear later so they can override base rules.
                     <div class="mobile-ghost-stat">Hunt Threshold<strong style="color:${getHuntThresholdColor(g)}">${escapeHTML(getHuntThresholdDisplay(g))}</strong></div>
                     <div class="mobile-ghost-stat">Holy Water Effectiveness<strong style="color:${getStatColor('hw', g)}">${escapeHTML(getHolyDisplay(g))}</strong></div>`;
                 detail.appendChild(stats);
+                const footActions = document.createElement("div"); footActions.innerHTML=ghostFootstepButtons(g); detail.appendChild(footActions);
 
                 const actions = document.createElement('div');
                 actions.className = 'mobile-ghost-actions';
@@ -5774,52 +5826,118 @@ These rules intentionally appear later so they can override base rules.
             filterGhosts();
         }
 
-        function getGhostReasonReport(ghost) {
+        // Read-only explanations use the same context and predicates as the deduction engine.
+        function explainGhostContext(ghost, context) {
             const reasons = [];
-            const maridException = ghost.name === 'Marid' ? getMaridExceptionInfo() : null;
-            const maridPossibleDiminishing = new Set(maridException?.possibleDiminishingEvidence || []);
-            Object.entries(evidenceStates).forEach(([ev, state]) => {
-                if (!state) return;
-                if (state === 1 && maridPossibleDiminishing.has(ev)) reasons.push({ note: true, text: `${evidenceLabel(ev)} is marked real, but it can be Marid's one special Diminishing observation.` });
-                else if (state === 1) reasons.push({ pass: ghost.ev.includes(ev), text: `${evidenceLabel(ev)} marked real${ghost.ev.includes(ev) ? ' and this ghost has it' : ', but this ghost does not have it'}` });
-                else if (state === 3 || (state === 2 && realLimit === GAME_RULES.maxRealEvidence)) reasons.push({ pass: !ghost.ev.includes(ev), text: `${evidenceLabel(ev)} excluded${ghost.ev.includes(ev) ? ', but this ghost has it' : ' and this ghost does not require it'}` });
-                else if (state === 2) reasons.push({ note: true, text: `${evidenceLabel(ev)} marked diminishing. At the current evidence limit this is recorded but does not directly exclude this ghost.` });
-            });
-            const states = readBehaviorStates();
-            Object.entries(states).forEach(([key, state]) => {
-                if (!state) return;
-                if (isHuntMimicBehavior(ghost, key)) {
-                    reasons.push({ note: true, text: `${BEHAVIOR_DISPLAY_NAMES[key] || key}: ${getBehaviorStateLabel(key, state)} does not rule out Puca because it can imitate this behavior during a hunt.` });
-                    return;
+            const allowance = getSpecialDiminishingAllowance(ghost);
+            const add = (pass, text) => reasons.push({ pass, text });
+            const note = text => reasons.push({ note: true, text });
+            if (context.realEvidence.size) {
+                add(context.realEvidence.size <= context.realLimit,
+                    `Real evidence count: ${context.realEvidence.size} / ${context.realLimit} allowed.`);
+                for (const ev of context.realEvidence) {
+                    add(ghost.ev.includes(ev), `${evidenceLabel(ev)} marked real${ghost.ev.includes(ev) ? ' and assigned to this ghost.' : ', but not assigned to this ghost.'}`);
                 }
-                const pass = matchesSingleBehaviorFilter(ghost, key, state);
-                reasons.push({ pass, text: `${BEHAVIOR_DISPLAY_NAMES[key] || key}: ${getBehaviorStateLabel(key, state)}${pass ? ' matches' : ' conflicts'}.` });
-            });
-            const context = getFilterContext();
-            if (context.realEvidence.size > context.realLimit) {
-                if (maridException) reasons.push({ note: true, text: `${context.realEvidence.size} observations are marked real, but Marid can reinterpret one eligible observation as its special Diminishing evidence.` });
-                else reasons.push({ pass: false, text: `${context.realEvidence.size} evidence types are marked real, but this investigation is configured for ${context.realLimit} Real Evidence.` });
             }
-            if (context.fakeEvidence.size > context.falseLimit) {
-                const allowance = getSpecialDiminishingAllowance(ghost);
-                const pass = context.fakeEvidence.size <= context.falseLimit + allowance;
-                reasons.push({ pass, text: pass
-                    ? `${context.fakeEvidence.size} evidence types are marked Diminishing; Marid can add 1 behavior-generated Diminishing Evidence beyond the configured limit of ${context.falseLimit}.`
-                    : `${context.fakeEvidence.size} evidence types are marked Diminishing, exceeding this ghost's allowed total for a ${context.falseLimit}-Diminishing setup.` });
+            if (context.fakeEvidence.size) {
+                add(context.fakeEvidence.size <= context.falseLimit + allowance,
+                    `Diminishing evidence count: ${context.fakeEvidence.size} / ${context.falseLimit + allowance} allowed${allowance ? ' (including Marid’s extra allowance)' : ''}.`);
+                if (allowance) {
+                    const overlap = [...context.fakeEvidence].filter(ev => ghost.ev.includes(ev));
+                    add(overlap.length <= allowance, `Assigned evidence marked diminishing: ${overlap.length} / ${allowance} overlapping observation allowed for Marid.`);
+                }
+                for (const ev of context.fakeEvidence) {
+                    if (allowance || !context.excludedEvidence.has(ev)) {
+                        note(`${evidenceLabel(ev)} is recorded as diminishing; it is not treated as excluded for this ghost in this context.`);
+                    }
+                }
             }
-            if (ghost.forced && context.realLimit > 0 && context.realLimit < GAME_RULES.maxRealEvidence && context.realEvidence.size >= context.realLimit) {
-                const pass = context.realEvidence.has(ghost.forced);
-                reasons.push({ pass, text: `Forced evidence ${evidenceLabel(ghost.forced)}${pass ? ' is present' : ' is required at this evidence setting but is not marked real'}` });
+            for (const ev of context.excludedEvidence) {
+                if (allowance && context.fakeEvidence.has(ev)) continue;
+                add(!ghost.ev.includes(ev), `${evidenceLabel(ev)} is treated as excluded${context.fakeEvidence.has(ev) ? ' at the full real-evidence limit' : ''}${ghost.ev.includes(ev) ? ', but this ghost has it.' : ' and this ghost does not have it.'}`);
             }
-            if (ghost.specialDiminishing && (context.falseLimit === 0 || context.realLimit === 0)) reasons.push({ note: true, text: 'Marid can add 1 behavior-generated Diminishing Evidence beyond the normal evidence setup, including on 0 Real Evidence runs.' });
-            if (!reasons.length) reasons.push({ note: true, text: 'No evidence or behavior filters are currently active.' });
+            if (ghost.forced && context.realLimit > 0 && context.realLimit < GAME_RULES.maxRealEvidence) {
+                if (context.realEvidence.size < context.realLimit) {
+                    note(`Forced evidence ${evidenceLabel(ghost.forced)} is not required by the current filter until the real-evidence slots are filled.`);
+                } else {
+                    const pass = matchesForcedEvidenceForLimit(ghost, context.realEvidence, context.realLimit);
+                    add(pass, `Forced evidence ${evidenceLabel(ghost.forced)}${pass ? ' is present.' : ' is required at this evidence setting but is missing.'}`);
+                }
+            }
+            for (const key of Object.keys(behaviorFilters)) {
+                const state = context.states[key];
+                if (!state) continue;
+                const label = `${BEHAVIOR_DISPLAY_NAMES[key] || key}: ${getBehaviorStateLabel(key, state)}`;
+                if (isHuntMimicBehavior(ghost, key)) {
+                    note(`${label} does not rule out Puca under the existing hunt mimic rule.`);
+                } else if (behaviorFilters[key].states[state]?.neutral) {
+                    note(`${label} is a neutral observation under the existing filter.`);
+                } else {
+                    const pass = matchesSingleBehaviorFilter(ghost, key, state);
+                    add(pass, `${label}${pass ? ' matches.' : ' conflicts.'}`);
+                }
+            }
+            if (!reasons.length) note('No evidence or behavior filters are currently active.');
             return reasons;
+        }
+
+        function getGhostReasonReport(ghost, context = getFilterContext()) {
+            const exception = ghost.name === 'Marid' ? getMaridExceptionInfo(context) : null;
+            if (!exception) return explainGhostContext(ghost, context);
+            // The deduction engine already tested each option. Explain each successful
+            // hypothetical context separately; never mutate the player's observations.
+            const reasons = [{ note: true, text: 'Special possibility only. Marid fails the ordinary interpretation but can match if one eligible real observation is reclassified as diminishing. Nothing has been changed.' }];
+            for (const ev of exception.possibleDiminishingEvidence) {
+                const realEvidence = new Set(context.realEvidence);
+                const fakeEvidence = new Set(context.fakeEvidence);
+                realEvidence.delete(ev);
+                fakeEvidence.add(ev);
+                reasons.push({ note: true, text: `Hypothetical interpretation: ${evidenceLabel(ev)} as diminishing.` });
+                reasons.push(...explainGhostContext(ghost, { ...context, realEvidence, fakeEvidence }));
+            }
+            return reasons;
+        }
+
+        function candidateReviewRows(context = getFilterContext(), manual = eliminatedGhosts) {
+            const special = getMaridExceptionInfo(context);
+            return ghosts.map(ghost => {
+                const ordinary = ghostMatchesContext(ghost, context);
+                const exception = !ordinary && special?.marid.name === ghost.name;
+                const status = manual.has(ghost.name) ? 'Manually eliminated' : exception ? 'Special possibility' : ordinary ? 'Possible' : 'Filtered out';
+                const reasons = getGhostReasonReport(ghost, context);
+                const conflicts = reasons.filter(reason => reason.pass === false).length;
+                return { name: ghost.name, status, compatible: ordinary || exception, conflicts };
+            });
+        }
+
+        function openCandidateReview() {
+            const rows = candidateReviewRows();
+            const statuses = ['Possible', 'Special possibility', 'Filtered out', 'Manually eliminated'];
+            const html = '<p class="beta-help">Review every ghost, even when Possible Only is enabled. These are explanations of the current companion rules, not new gameplay tests.</p>' + statuses.map(status => {
+                const group = rows.filter(row => row.status === status);
+                if (!group.length) return '';
+                return `<section class="detail-section"><div class="detail-title">${status} (${group.length})</div>${group.map(row => `<div class="candidate-review-row"><button type="button" class="beta-btn" data-review-ghost="${escapeHTML(row.name)}">${escapeHTML(row.name)}<span class="candidate-review-summary">${row.conflicts ? `${row.conflicts} conflicting checks` : 'No conflicting checks'}</span></button></div>`).join('')}</section>`;
+            }).join('');
+            openBetaModal('Candidate Review', html);
+            document.getElementById('betaModalBody')?.querySelectorAll('[data-review-ghost]').forEach(button => {
+                button.addEventListener('click', () => openGhostDetails(button.dataset.reviewGhost, true));
+            });
+        }
+
+        function openSharedGhostProfile(name) {
+            if (!GHOST_BY_NAME.has(name)) return;
+            if (window.parent !== window) {
+                closeBetaModal();
+                window.parent.postMessage({ type: 'tos:navigate', tracker: 'paranormal-tracker', route: 'encyclopedia', action: 'show-ghost', ghostName: name }, '*');
+            } else {
+                window.open('../../index.html#/encyclopedia', '_blank', 'noopener');
+            }
         }
 
         // ============================================================================
         // [JS-09] GHOST DETAILS + MOBILE UI + HEART-RATE TOOLS + VOICE
         // ============================================================================
-        function openGhostDetails(name) {
+        function openGhostDetails(name, fromReview = false) {
             const ghost = GHOST_BY_NAME.get(name);
             if (!ghost) return;
             const filterCompatible = currentValidGhostNames.has(name);
@@ -5844,8 +5962,12 @@ These rules intentionally appear later so they can override base rules.
                 <div class="stat-item"><span>Hunt Threshold</span><span class="stat-val" style="color:${getHuntThresholdColor(ghost)}">${getHuntThresholdDisplay(ghost)}</span></div>
                 <div class="stat-item"><span>Holy Water Effectiveness</span><span class="stat-val" style="color:${getStatColor('hw', ghost)}">${getHolyDisplay(ghost)}</span></div>
             </div>`;
+            html += ghostFootstepButtons(ghost);
             html += `<div class="detail-section"><div class="detail-title">Why ${statusText}?</div>${reasons.map(r => `<div class="reason-row"><span class="reason-icon ${r.note ? 'note' : r.pass ? 'pass' : 'fail'}">${r.note ? '•' : r.pass ? '✓' : '✕'}</span><span>${escapeHTML(r.text)}</span></div>`).join('')}${manuallyEliminated ? `<div class="reason-row"><span class="reason-icon note">•</span><span>This ghost was manually eliminated by the player.</span></div>` : ''}</div>`;
+            html += `<div class="candidate-detail-actions">${fromReview ? '<button type="button" class="beta-btn" id="returnCandidateReview">Back to candidate review</button>' : ''}<button type="button" class="beta-btn" id="openSharedGhostProfile">${window.parent !== window ? 'Open full species profile' : 'Open encyclopedia'}</button></div>`;
             openBetaModal(`${ghost.name} - Gameplay Details`, html);
+            document.getElementById('returnCandidateReview')?.addEventListener('click', openCandidateReview);
+            document.getElementById('openSharedGhostProfile')?.addEventListener('click', () => openSharedGhostProfile(name));
         }
 
         function getComparisonBehaviorSummary(ghost) {
@@ -7246,7 +7368,7 @@ These rules intentionally appear later so they can override base rules.
                         <div class="stat-item"><span>Hunt Cooldown</span> <span class="stat-val" style="color:${getStatColor('cooldown', g)}">${getCooldownDisplay(g)}</span></div>
                         <div class="stat-item"><span>Hunt Threshold</span> <span class="stat-val" style="color:${getHuntThresholdColor(g)}">${getHuntThresholdDisplay(g)}</span></div>
                         <div class="stat-item"><span>Holy Water Effectiveness</span> <span class="stat-val" style="color:${getStatColor('hw', g)}">${getHolyDisplay(g)}</span></div>
-                    </div>`;
+                    </div>${ghostFootstepButtons(g)}`;
                 const pin = card.querySelector('.pin-action');
                 const details = card.querySelector('.details-action');
                 pin?.addEventListener('click', e => { e.stopPropagation(); togglePinGhost(g.name); });
@@ -7296,6 +7418,7 @@ These rules intentionally appear later so they can override base rules.
             const TRACKER = "paranormal-tracker";
             const COMPONENT_VERSION = "2.3.1";
             let saveTimer = 0;
+            let restored = false;
 
             function post(type, extra = {}) {
                 window.parent.postMessage({ type, tracker: TRACKER, ...extra }, "*");
@@ -7330,9 +7453,11 @@ These rules intentionally appear later so they can override base rules.
                 }
             }
 
-            function sendState() {
+            function sendState(requestId = null) {
+                if (!restored) return;
                 const state = captureState();
-                if (state) post("tos:tracker-state", { state });
+                const correlation = typeof requestId === "string" ? requestId : null;
+                if (state || correlation) post("tos:tracker-state", { state, requestId: correlation });
             }
 
             function scheduleState() {
@@ -7403,8 +7528,11 @@ These rules intentionally appear later so they can override base rules.
                 if (event.source !== window.parent) return;
                 const message = event.data;
                 if (!message || message.tracker !== TRACKER) return;
-                if (message.type === "tos:restore-state") restoreState(message.state);
-                if (message.type === "tos:request-state") sendState();
+                if (message.type === "tos:restore-state") {
+                    restoreState(message.state);
+                    restored = true;
+                }
+                if (message.type === "tos:request-state") sendState(message.requestId);
                 if (message.type === "tos:reset-tracker" && typeof window.resetAll === "function") window.resetAll();
             });
 
@@ -7417,6 +7545,85 @@ These rules intentionally appear later so they can override base rules.
             post("tos:tracker-ready", { componentVersion: COMPONENT_VERSION });
         })();
     </script>
+
+
+    <dialog id="footDialog" aria-labelledby="footTitle" class="foot-dialog">
+        <div class="foot-dialog-heading"><h2 id="footTitle">Footstep Audio &amp; Tap to Measure BPM</h2><button type="button" id="footClose">Close</button></div>
+        <p>Select a surface and listen to speeds side by side. No imports or measurements required.</p>
+        <section aria-labelledby="footAudioTitle">
+            <h3 id="footAudioTitle">Compare footstep speeds</h3>
+            <div class="foot-selectors">
+                <label for="footPercent">Contract ghost speed<select id="footPercent"><option value="50">50%</option><option value="100" selected>100%</option><option value="150">150%</option><option value="200">200%</option><option value="250">250%</option><option value="300">300%</option></select></label>
+                <label for="footSurface">Floor surface<select id="footSurface"><option>Carpet</option><option>Concrete</option><option>Grass</option><option>Gravel</option><option>Metal</option><option selected>Wood</option></select></label>
+                <label for="footMode">Movement<select id="footMode"><option value="base">Base speed</option><option value="los">Line of sight</option></select></label>
+            </div>
+            <p><strong>Practice timing:</strong> Until game timing is verified, built-in previews assume 100 cm per step. Saved personal timing takes precedence where available. Do not use cadence alone to eliminate ghosts.</p>
+            <div class="foot-tool-buttons"><label>Playback duration <select id="footDuration"><option value="5">5 seconds</option><option value="10" selected>10 seconds</option><option value="0">Continuous</option></select></label><button id="footStop" type="button">Stop playback</button><label>Volume <input id="footVolume" type="range" min="0" max="100" value="25"></label></div>
+            <p>Speed comparisons stop after the selected duration (10 seconds by default). Continuous repeats until stopped. Changing a sound, speed or playback setting, or closing the tool, stops playback. Individual sounds play once.</p>
+            <p id="footPlayback" role="status">Ready. No automatic playback.</p>
+            <div id="footReadySpeeds"></div>
+            <h3>Individual built-in sounds</h3>
+            <p id="footLoaded" role="status"></p>
+            <div id="footBuiltInClips" class="foot-tool-buttons"></div>
+            <p>Wraith silence, Puca mimicry, Wisp and Iblis variations can complicate identification.</p>
+        </section>
+        <details id="footAdvanced">
+            <summary>Advanced: personal timing, imports and BPM measurement</summary>
+            <section aria-label="Personal audio options">
+                <label for="footFiles">Optional: add matching footstep WAV files</label>
+                <input id="footFiles" type="file" accept=".wav,audio/wav" multiple>
+                <div class="foot-tool-buttons"><button id="footClear" type="button">Clear added samples</button><button id="footSample" type="button" disabled>Play single footstep</button><label><input id="footLoop" type="checkbox"> Loop personal previews</label></div>
+                <div id="footClasses"></div>
+            </section>
+        <section aria-labelledby="footTapTitle">
+            <h3 id="footTapTitle">Tap to Measure BPM</h3><p>Tap once per audible footstep. Aim for at least 10 steady intervals. For a personal comparison, use a confirmed movement speed at 100% difficulty and collect three separate steady segments.</p>
+            <button type="button" id="footTap">Tap a step</button>
+            <div class="foot-tool-buttons"><button type="button" id="footUndo">Undo last tap</button><button type="button" id="footReset">Reset taps</button></div>
+            <p id="footTapStatus" role="status"></p><output id="footTapResult" aria-live="polite"></output>
+            <h4>Save a personal speed comparison</h4>
+            <label for="footCalibrationClass">Known speed class <select id="footCalibrationClass"></select></label>
+            <p>Keep movement speed and recording conditions steady for all three samples. Applied BPM is shared across surfaces and matching speed classes. Do not use overlapping sounds or changing speed.</p>
+            <div class="foot-tool-buttons"><button type="button" id="footCapture" disabled>Keep this sample</button><button type="button" id="footClearSegments" disabled>Clear samples</button><button type="button" id="footApply" disabled>Use median BPM</button></div>
+            <p id="footCalibrationStatus" role="status"></p>
+            <h4>Compare your measured cadence</h4>
+            <p>After 11 steady taps, compare against your saved references for this surface and movement. The closest cadence is not proof of a ghost type.</p>
+            <ul id="footComparison" aria-live="polite"></ul>
+            <h4>Personal comparisons</h4>
+            <p>Applied BPM values and playback settings are saved on this device. Unapplied taps and added audio are temporary. Shared speed references are personal measurements; proportional previews are not verified game timing.</p>
+            <div class="foot-tool-buttons"><button type="button" id="footProfileExport">Download comparisons</button><button type="button" id="footProfileReload">Reload saved comparisons</button><button type="button" id="footProfileReset">Reset comparisons</button></div>
+            <label for="footProfileImport">Restore comparison backup</label><input type="file" id="footProfileImport" accept=".json,application/json">
+            <p id="footProfileStatus" role="status"></p>
+        </section>
+        </details>
+    </dialog>
+    <style>
+        .foot-shortcut { background: var(--bg-control); color: var(--text-main); border: 1px solid var(--border-strong); border-radius: 5px; padding: 4px; min-height: 44px; cursor: pointer; }
+        .foot-dialog { color: var(--text-main); background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 12px; width: min(680px, 94vw); max-height: 90dvh; margin: auto; padding: 16px; overflow: auto; }
+        .foot-dialog::backdrop { background: rgba(0,0,0,.68); }
+        .foot-dialog-heading, .foot-tool-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .foot-dialog-heading { justify-content: space-between; }
+        .foot-dialog section { display: grid; gap: 10px; margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px; }
+        .foot-dialog p { line-height: 1.45; margin-top: 6px; }
+        .foot-dialog button, .foot-dialog select, .foot-dialog input[type=number] { min-height: 44px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg-control); color: var(--text-main); padding: 8px; }
+        .foot-dialog button { cursor: pointer; } .foot-dialog button:disabled { opacity: .55; cursor: default; }
+        .foot-dialog input[type=file] { max-width: 100%; }
+        .foot-selectors { display: flex; flex-wrap: wrap; gap: 10px; }
+        .foot-selectors label, .foot-row label { display: grid; gap: 4px; flex: 1 1 140px; min-width: 0; }
+        .foot-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; padding: 10px 0; border-bottom: 1px solid var(--border); }
+        .foot-row span { flex: 1 0 100%; font-size: .9em; }
+        .foot-row input { width: 100%; }
+        .foot-ready-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+        .foot-ready-row button { flex: 0 0 auto; min-width: 120px; }
+        .foot-ready-row span { flex: 1 1 190px; min-width: 0; font-size: .9em; }
+        #footAdvanced { margin-top: 16px; }
+        #footAdvanced summary { cursor: pointer; padding: 12px 0; }
+        .foot-candidate-actions { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0; }
+
+        #footTap { width: 100%; min-height: 72px; font-size: 1.2em; color: var(--text-main); border-color: var(--accent); }
+        .foot-dialog :focus-visible, .foot-shortcut:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    </style>
+    <script src="./footstep-profile.js"></script>
+    <script src="./footsteps.js"></script>
 
 </body>
 </html>

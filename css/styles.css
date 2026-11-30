@@ -12,6 +12,7 @@
    CSS-10  Integration navigation + return context
    CSS-11  Responsive layouts
    CSS-12  Settings data + backup controls
+   CSS-14  Shared navigation + settings categories
    ===================================================================== */
 
 /* =====================================================================
@@ -359,13 +360,13 @@ button {
 }
 
 .nav-button:hover,
-.nav-button[aria-current="true"] {
+.nav-button[aria-current="page"] {
     background: var(--surface-soft);
     color: var(--text);
     border-color: var(--border);
 }
 
-.nav-button[aria-current="true"] {
+.nav-button[aria-current="page"] {
     box-shadow: inset 3px 0 0 var(--accent);
 }
 
@@ -1077,6 +1078,25 @@ body[data-route="affixer-matrix"] .app-main {
     width: 100%;
     height: 100vh;
     height: 100svh;
+}
+
+/* Appears only when saving is blocked. Do not cover the tracker controls. */
+.tracker-conflict-notice {
+    padding: 12px;
+    border: 2px solid #d97706;
+    background: #211707;
+    color: #fff4dc;
+    overflow-wrap: anywhere;
+}
+
+.tracker-conflict-notice p {
+    margin: 0 0 8px;
+}
+
+.tracker-conflict-notice button {
+    min-height: 44px;
+    margin: 4px;
+    white-space: normal;
 }
 
 .tracker-screen {
@@ -1836,7 +1856,7 @@ body[data-route="affixer-matrix"] .app-main {
     cursor: pointer;
 }
 
-.mobile-more-links button[aria-current="true"] {
+.mobile-more-links button[aria-current="page"] {
     border-color: var(--accent);
 }
 
@@ -2527,4 +2547,385 @@ body[data-route="affixer-matrix"] .app-main {
 
 .settings-about-grid--compact {
     grid-template-columns: minmax(0, 360px);
+}
+
+
+/* =====================================================================
+[CSS-14] SHARED NAVIGATION + SETTINGS CATEGORIES
+===================================================================== */
+
+:root {
+    --nav-width: 244px;
+    --shell-gap: clamp(12px, 2vw, 24px);
+}
+
+.skip-to-content {
+    position: fixed;
+    top: max(8px, var(--safe-top));
+    left: max(8px, var(--safe-left));
+    z-index: 100;
+    padding: 12px 16px;
+    border: 2px solid var(--focus);
+    border-radius: 8px;
+    background: var(--surface-strong);
+    color: var(--text);
+    transform: translateY(-200%);
+}
+
+.skip-to-content:focus {
+    transform: none;
+}
+
+.nav-group-heading {
+    padding: 4px 12px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.nav-more-active {
+    border-color: var(--border-strong);
+    color: var(--accent-strong);
+}
+
+.shared-toolbar {
+    width: min(1220px, 100%);
+    margin: 0 auto var(--shell-gap);
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--shell-gap);
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.shared-toolbar-location {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.quick-search {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    flex: 1 1 320px;
+    max-width: 520px;
+}
+
+.home-copy .quick-search {
+    margin-top: 18px;
+}
+
+.quick-search label {
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.quick-search-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.quick-search input {
+    width: 100%;
+    min-width: 0;
+    min-height: var(--touch-target);
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    background: var(--surface-strong);
+    color: var(--text);
+    font: inherit;
+}
+
+.settings-category-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 20px 0 4px;
+}
+
+.settings-category-nav button {
+    min-width: 0;
+    min-height: var(--touch-target);
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface-soft);
+    color: var(--text);
+    font: inherit;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.settings-category-nav button[aria-pressed="true"] {
+    border-color: var(--accent-strong);
+    color: var(--accent-strong);
+    box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+[data-settings-panel][hidden],
+#legacyRecoveryCard[hidden],
+#installHelpCard[hidden],
+#backupSummary[hidden] {
+    display: none;
+}
+
+@media (max-width: 760px) {
+    .shared-toolbar {
+        padding: 12px;
+    }
+
+    .shared-toolbar .quick-search {
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    .settings-category-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Bring live-investigation launchers closer to the top on narrow phones. */
+    .home-content {
+        margin-top: min(12vh, 100px);
+    }
+}
+
+@media (max-width: 360px) {
+    .quick-search-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .quick-search-row button {
+        width: 100%;
+    }
+}
+
+/* [CSS-D03] Species reference filters and source separation */
+.ghost-filter-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    align-items: end;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.ghost-filter-panel label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: .85rem;
+}
+.ghost-filter-panel input,
+.ghost-filter-panel select {
+    width: 100%;
+    min-height: var(--touch-target);
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    color: var(--text);
+    background: var(--surface-strong);
+}
+.ghost-index-card[hidden], #ghostEmpty[hidden] { display: none !important; }
+.native-game-profile h3 { margin: 18px 0 8px; }
+.profile-source-note { color: var(--muted); font-size: .88rem; line-height: 1.5; }
+.native-game-profile .profile-kicker, .practical-profile-intro .profile-kicker { margin-bottom: 8px; }
+.profile-link-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+/* Character reference filters use the existing responsive reference grid. */
+.character-card[hidden], #characterEmpty[hidden] {
+    display: none !important;
+}
+.character-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* [CSS-13A] Cadence practice, independent of investigation filters. */
+.speed-guide {
+    margin-bottom: 18px;
+    min-width: 0;
+}
+.speed-guide-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 12px 0;
+}
+.speed-guide-grid > section {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.speed-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+    align-items: center;
+}
+.speed-guide button {
+    min-height: 44px;
+    white-space: normal;
+}
+.speed-guide .speed-tap {
+    width: 100%;
+    min-height: 72px;
+    touch-action: manipulation;
+}
+.speed-rates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.speed-rates input,
+.speed-guide input[type="range"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+.speed-rates input {
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    margin-top: 4px;
+}
+.speed-result {
+    display: block;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+.speed-small {
+    color: var(--muted);
+    font-size: 0.9em;
+}
+.speed-guide table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+.speed-guide caption {
+    text-align: left;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.speed-guide th,
+.speed-guide td {
+    padding: 7px;
+    border-bottom: 1px solid var(--border);
+}
+@media (max-width: 720px) {
+    .speed-guide-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* [CSS-D06A] Equipment reference uses the shared responsive filter grid. */
+.equipment-card[hidden], #equipmentEmpty[hidden] { display: none !important; }
+.equipment-card { min-width: 0; overflow-wrap: anywhere; }
+
+/* Audio reference filter visibility also applies to cards with explicit layout. */
+.audio-reference-card[hidden] {
+    display: none !important;
+}
+
+/* Equipment images retain their original aspect ratio and transparency. */
+.equipment-card-image {
+    display: block;
+    width: 100%;
+    height: 112px;
+    object-fit: contain;
+}
+.equipment-profile-image {
+    display: block;
+    width: min(100%, 260px);
+    height: 220px;
+    object-fit: contain;
+    margin: 12px auto;
+}
+
+/* Readable reference lists and original Tarot art. */
+.plain-phrase-list { columns: 2 210px; padding-left: 1.4rem; }
+.plain-phrase-list li { padding: .35rem 0; break-inside: avoid; }
+.tarot-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 1rem; }
+.tarot-entry { display: flex; align-items: flex-start; gap: 1rem; padding: .8rem; border: 1px solid var(--border); border-radius: 12px; }
+.tarot-entry img { width: min(34%,120px); height: auto; border-radius: 4px; object-fit: contain; }
+.tarot-entry h3 { margin-top: 0; }
+.response-audio-panel label { display: block; margin-block: .6rem; }
+.response-audio-panel label[hidden] { display: none !important; }
+.response-audio-panel input, .response-audio-panel select { display: block; max-width: 100%; }
+.response-clip-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: .5rem; }
+.response-clip-list button { min-height: 44px; overflow-wrap: anywhere; }
+
+/* Evidence examples preserve the original visual proportions. */
+.evidence-example-group { margin-block: 1rem; }
+.evidence-example-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: .75rem;
+}
+.evidence-example-grid figure { margin: 0; min-width: 0; }
+.evidence-example-grid img {
+    display: block;
+    width: 100%;
+    height: clamp(120px, 30vw, 220px);
+    object-fit: contain;
+    background: #202020;
+    border-radius: 8px;
+}
+.evidence-example-grid figcaption { margin-top: .35rem; text-align: center; }
+
+/* Evidence category artwork, separate from evidence selection. */
+.reference-evidence-icon {
+    background: #252525;
+    border-radius: 8px;
+    padding: 5px;
+    box-sizing: border-box;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    max-width: 100%;
+}
+.reference-evidence-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.reference-evidence-heading h3 {
+    margin: 0;
+    min-width: 0;
+}
+
+/* Location and artifact reference artwork: preserve original aspect ratios. */
+.reference-artwork-card {
+    display: block;
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+}
+.reference-artwork-profile {
+    display: block;
+    width: min(100%, 360px);
+    height: auto;
+    max-height: 360px;
+    object-fit: contain;
+    margin: 12px auto;
 }

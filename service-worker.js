@@ -1,12 +1,301 @@
 "use strict";
 
-const CACHE_NAME = "veilwatch-1.1.0-release";
-const LEGACY_TRACKER_CACHE_PREFIXES = [
-    `${String.fromCharCode(112, 109, 115)}-tracker-`,
-    `${String.fromCharCode(97, 115, 115)}-profiler-`
-];
-
+const RELEASE = "1.26.9";
 const APP_SHELL = [
+    "./trackers/affixer-matrix/evidence-art/uv-native-t-bloody-handprint-01-bc.png",
+    "./trackers/affixer-matrix/evidence-art/uv-native-t-bloody-handprint-03-bc.png",
+    "./trackers/affixer-matrix/evidence-art/uv-native-t-bloody-handprint-04-bc.png",
+    "./trackers/affixer-matrix/evidence-art/uv-native-t-uvstain-1-01.png",
+    "./trackers/affixer-matrix/evidence-art/uv-native-t-uvstain-1-02.png",
+    "./trackers/affixer-matrix/evidence-art/uv-native-t-uvstain-1-03.png",
+    "./trackers/affixer-matrix/evidence-art/uv-native-t-uvstain-2-01.png",
+    "./trackers/affixer-matrix/evidence-art/uv-native-t-uvstain-2-02.png",
+    "./trackers/affixer-matrix/evidence-art/uv-native-t-uvstain-2-03.png",
+
+    "./assets/artifacts/farm-effigy.webp",
+    "./assets/locations/aspen.webp",
+    "./assets/locations/summerhill.webp",
+    "./assets/locations/black-meadow.webp",
+    "./assets/locations/cedar.webp",
+    "./assets/locations/cemetery-east.webp",
+    "./assets/locations/cemetery-partial.webp",
+    "./assets/locations/cemetery-west.webp",
+    "./assets/locations/stone-manor.webp",
+    "./assets/locations/mcgavin.webp",
+    "./assets/locations/orphanage.webp",
+    "./assets/locations/ravenwood.webp",
+
+    "./assets/equipment/emf-v.png",
+    "./assets/equipment/kii-emf.png",
+    "./assets/equipment/generic-flashlight.png",
+    "./assets/equipment/wireless-camera.png",
+    "./assets/equipment/analog-geiger.png",
+    "./assets/equipment/laser-thermo.png",
+    "./assets/equipment/remote-thermo.png",
+    "./assets/equipment/easel.png",
+    "./assets/equipment/uv-glowstick.png",
+    "./assets/equipment/infrasound.png",
+    "./assets/equipment/loaner.png",
+    "./assets/equipment/storage-container.png",
+    "./assets/equipment/tripod.png",
+    "./assets/equipment/artifact-locator.png",
+    "./assets/equipment/holy-water.png",
+    "./assets/equipment/obsidian.png",
+    "./assets/equipment/flx.png",
+    "./assets/equipment/anxiety-meds.png",
+    "./assets/equipment/headlamp.png",
+    "./assets/equipment/lighter.png",
+    "./assets/equipment/motion-sensor.png",
+    "./assets/equipment/tripwire-sensor.png",
+    "./assets/equipment/candle.png",
+
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-01.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-02.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-03.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-04.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-05.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-06.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-07.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-08.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-09.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-10.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-11.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-12.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-13.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-14.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-15.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-16.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-17.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-18.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-19.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-20.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-21.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-22.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-23.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-24.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-25.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-26.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-27.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-28.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-29.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-30.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-31.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-32.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-33.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-34.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-35.mp3",
+    "./trackers/affixer-matrix/sound-clips/equipment-sound-36.mp3",
+
+    "./trackers/affixer-matrix/sound-clips/sound-01.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-02.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-03.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-04.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-05.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-06.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-07.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-08.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-09.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-10.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-11.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-12.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-13.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-14.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-15.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-16.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-17.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-18.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-19.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-20.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-21.mp3",
+    "./trackers/affixer-matrix/sound-clips/sound-22.mp3",
+
+    "./trackers/paranormal-tracker/footstep-clips/carpet-variation-01.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/carpet-variation-02.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/carpet-variation-03.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/carpet-variation-04.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/carpet-variation-05.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/carpet-variation-06.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/concrete-variation-07.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/concrete-variation-08.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/concrete-variation-09.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/concrete-variation-10.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/grass-variation-11.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/grass-variation-12.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/grass-variation-13.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/grass-variation-14.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/grass-variation-15.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/metal-variation-16.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/metal-variation-17.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/metal-variation-18.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/metal-variation-19.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/metal-variation-20.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/metal-variation-21.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/metal-variation-22.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/wood-variation-23.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/wood-variation-24.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/wood-variation-25.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/wood-variation-26.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/gravel-variation-27.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/gravel-variation-28.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/gravel-variation-29.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/gravel-variation-30.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/gravel-variation-31.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/gravel-variation-32.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/gravel-variation-33.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/gravel-variation-34.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/gravel-variation-35.mp3",
+    "./trackers/affixer-matrix/response-clips/response-036.mp3",
+    "./trackers/affixer-matrix/response-clips/response-037.mp3",
+    "./trackers/affixer-matrix/response-clips/response-038.mp3",
+    "./trackers/affixer-matrix/response-clips/response-039.mp3",
+    "./trackers/affixer-matrix/response-clips/response-040.mp3",
+    "./trackers/affixer-matrix/response-clips/response-041.mp3",
+    "./trackers/affixer-matrix/response-clips/response-042.mp3",
+    "./trackers/affixer-matrix/response-clips/response-043.mp3",
+    "./trackers/affixer-matrix/response-clips/response-044.mp3",
+    "./trackers/affixer-matrix/response-clips/response-045.mp3",
+    "./trackers/affixer-matrix/response-clips/response-046.mp3",
+    "./trackers/affixer-matrix/response-clips/response-047.mp3",
+    "./trackers/affixer-matrix/response-clips/response-048.mp3",
+    "./trackers/affixer-matrix/response-clips/response-049.mp3",
+    "./trackers/affixer-matrix/response-clips/response-050.mp3",
+    "./trackers/affixer-matrix/response-clips/response-051.mp3",
+    "./trackers/affixer-matrix/response-clips/response-052.mp3",
+    "./trackers/affixer-matrix/response-clips/response-053.mp3",
+    "./trackers/affixer-matrix/response-clips/response-054.mp3",
+    "./trackers/affixer-matrix/response-clips/response-055.mp3",
+    "./trackers/affixer-matrix/response-clips/response-056.mp3",
+    "./trackers/affixer-matrix/response-clips/response-057.mp3",
+    "./trackers/affixer-matrix/response-clips/response-058.mp3",
+    "./trackers/affixer-matrix/response-clips/response-059.mp3",
+    "./trackers/affixer-matrix/response-clips/response-060.mp3",
+    "./trackers/affixer-matrix/response-clips/response-061.mp3",
+    "./trackers/affixer-matrix/response-clips/response-062.mp3",
+    "./trackers/affixer-matrix/response-clips/response-063.mp3",
+    "./trackers/affixer-matrix/response-clips/response-064.mp3",
+    "./trackers/affixer-matrix/response-clips/response-065.mp3",
+    "./trackers/affixer-matrix/response-clips/response-066.mp3",
+    "./trackers/affixer-matrix/response-clips/response-067.mp3",
+    "./trackers/affixer-matrix/response-clips/response-068.mp3",
+    "./trackers/affixer-matrix/response-clips/response-069.mp3",
+    "./trackers/affixer-matrix/response-clips/response-070.mp3",
+    "./trackers/affixer-matrix/response-clips/response-071.mp3",
+    "./trackers/affixer-matrix/response-clips/response-072.mp3",
+    "./trackers/affixer-matrix/response-clips/response-073.mp3",
+    "./trackers/affixer-matrix/response-clips/response-074.mp3",
+    "./trackers/affixer-matrix/response-clips/response-075.mp3",
+    "./trackers/affixer-matrix/response-clips/response-076.mp3",
+    "./trackers/affixer-matrix/response-clips/response-077.mp3",
+    "./trackers/affixer-matrix/response-clips/response-078.mp3",
+    "./trackers/affixer-matrix/response-clips/response-079.mp3",
+    "./trackers/affixer-matrix/response-clips/response-080.mp3",
+    "./trackers/affixer-matrix/response-clips/response-081.mp3",
+    "./trackers/affixer-matrix/response-clips/response-082.mp3",
+    "./trackers/affixer-matrix/response-clips/response-083.mp3",
+    "./trackers/affixer-matrix/response-clips/response-084.mp3",
+    "./trackers/affixer-matrix/response-clips/response-085.mp3",
+    "./trackers/affixer-matrix/response-clips/response-086.mp3",
+    "./trackers/affixer-matrix/response-clips/response-087.mp3",
+    "./trackers/affixer-matrix/response-clips/response-088.mp3",
+    "./trackers/affixer-matrix/response-clips/response-089.mp3",
+    "./trackers/affixer-matrix/response-clips/response-090.mp3",
+    "./trackers/affixer-matrix/response-clips/response-091.mp3",
+    "./trackers/affixer-matrix/response-clips/response-092.mp3",
+    "./trackers/affixer-matrix/response-clips/response-093.mp3",
+    "./trackers/affixer-matrix/response-clips/response-094.mp3",
+    "./trackers/affixer-matrix/response-clips/response-095.mp3",
+    "./trackers/affixer-matrix/response-clips/response-096.mp3",
+    "./trackers/affixer-matrix/response-clips/response-097.mp3",
+    "./trackers/affixer-matrix/response-clips/response-098.mp3",
+    "./trackers/affixer-matrix/response-clips/response-099.mp3",
+    "./trackers/affixer-matrix/response-clips/response-100.mp3",
+    "./trackers/affixer-matrix/response-clips/response-101.mp3",
+    "./trackers/affixer-matrix/response-clips/response-102.mp3",
+    "./trackers/affixer-matrix/response-clips/response-103.mp3",
+    "./trackers/affixer-matrix/response-clips/response-104.mp3",
+    "./trackers/affixer-matrix/response-clips/response-105.mp3",
+    "./trackers/affixer-matrix/response-clips/response-106.mp3",
+    "./trackers/affixer-matrix/response-clips/response-107.mp3",
+    "./trackers/affixer-matrix/response-clips/response-108.mp3",
+    "./trackers/affixer-matrix/response-clips/response-109.mp3",
+    "./trackers/affixer-matrix/response-clips/response-110.mp3",
+    "./trackers/affixer-matrix/response-clips/response-111.mp3",
+    "./trackers/affixer-matrix/response-clips/response-112.mp3",
+    "./trackers/affixer-matrix/response-clips/response-113.mp3",
+    "./trackers/affixer-matrix/response-clips/response-114.mp3",
+    "./trackers/affixer-matrix/response-clips/response-115.mp3",
+    "./trackers/affixer-matrix/response-clips/response-116.mp3",
+    "./trackers/affixer-matrix/response-clips/response-117.mp3",
+    "./trackers/affixer-matrix/response-clips/response-118.mp3",
+    "./trackers/affixer-matrix/response-clips/response-119.mp3",
+    "./trackers/affixer-matrix/response-clips/response-120.mp3",
+    "./trackers/affixer-matrix/response-clips/response-121.mp3",
+    "./trackers/affixer-matrix/response-clips/response-122.mp3",
+    "./trackers/affixer-matrix/response-clips/response-123.mp3",
+    "./trackers/affixer-matrix/response-clips/response-131.mp3",
+    "./trackers/affixer-matrix/response-clips/response-132.mp3",
+    "./trackers/affixer-matrix/response-clips/response-133.mp3",
+    "./trackers/affixer-matrix/response-clips/response-134.mp3",
+    "./trackers/affixer-matrix/response-clips/response-135.mp3",
+    "./trackers/affixer-matrix/response-clips/response-136.mp3",
+    "./trackers/affixer-matrix/response-clips/response-137.mp3",
+    "./trackers/affixer-matrix/response-clips/response-138.mp3",
+    "./trackers/affixer-matrix/response-clips/response-139.mp3",
+    "./trackers/affixer-matrix/response-clips/response-140.mp3",
+    "./trackers/affixer-matrix/response-clips/response-141.mp3",
+    "./trackers/affixer-matrix/response-clips/response-142.mp3",
+    "./trackers/affixer-matrix/response-clips/response-143.mp3",
+    "./trackers/affixer-matrix/response-clips/response-144.mp3",
+    "./trackers/affixer-matrix/response-clips/response-001.mp3",
+    "./trackers/affixer-matrix/response-clips/response-002.mp3",
+    "./trackers/affixer-matrix/response-clips/response-003.mp3",
+    "./trackers/affixer-matrix/response-clips/response-004.mp3",
+    "./trackers/affixer-matrix/response-clips/response-005.mp3",
+    "./trackers/affixer-matrix/response-clips/response-006.mp3",
+    "./trackers/affixer-matrix/response-clips/response-007.mp3",
+    "./trackers/affixer-matrix/response-clips/response-008.mp3",
+    "./trackers/affixer-matrix/response-clips/response-009.mp3",
+    "./trackers/affixer-matrix/response-clips/response-010.mp3",
+    "./trackers/affixer-matrix/response-clips/response-011.mp3",
+    "./trackers/affixer-matrix/response-clips/response-012.mp3",
+    "./trackers/affixer-matrix/response-clips/response-013.mp3",
+    "./trackers/affixer-matrix/response-clips/response-014.mp3",
+    "./trackers/affixer-matrix/response-clips/response-015.mp3",
+    "./trackers/affixer-matrix/response-clips/response-016.mp3",
+    "./trackers/affixer-matrix/response-clips/response-017.mp3",
+    "./trackers/affixer-matrix/response-clips/response-018.mp3",
+    "./trackers/affixer-matrix/response-clips/response-019.mp3",
+    "./trackers/affixer-matrix/response-clips/response-020.mp3",
+    "./trackers/affixer-matrix/response-clips/response-021.mp3",
+    "./trackers/affixer-matrix/response-clips/response-022.mp3",
+    "./trackers/affixer-matrix/response-clips/response-023.mp3",
+    "./trackers/affixer-matrix/response-clips/response-024.mp3",
+    "./trackers/affixer-matrix/response-clips/response-025.mp3",
+    "./trackers/affixer-matrix/response-clips/response-026.mp3",
+    "./trackers/affixer-matrix/response-clips/response-027.mp3",
+    "./trackers/affixer-matrix/response-clips/response-028.mp3",
+    "./trackers/affixer-matrix/response-clips/response-029.mp3",
+    "./trackers/affixer-matrix/response-clips/response-030.mp3",
+    "./trackers/affixer-matrix/response-clips/response-145.mp3",
+    "./trackers/affixer-matrix/response-clips/response-146.mp3",
+    "./trackers/affixer-matrix/response-clips/response-124.mp3",
+    "./trackers/affixer-matrix/response-clips/response-125.mp3",
+    "./trackers/affixer-matrix/response-clips/response-126.mp3",
+    "./trackers/affixer-matrix/response-clips/response-127.mp3",
+    "./trackers/affixer-matrix/response-clips/response-128.mp3",
+    "./trackers/affixer-matrix/response-clips/response-129.mp3",
+    "./trackers/affixer-matrix/response-clips/response-130.mp3",
+    "./trackers/affixer-matrix/response-clips/response-031.mp3",
+    "./trackers/affixer-matrix/response-clips/response-032.mp3",
+    "./trackers/affixer-matrix/response-clips/response-033.mp3",
+    "./trackers/affixer-matrix/response-clips/response-034.mp3",
+    "./trackers/affixer-matrix/response-clips/response-035.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/carpet-step.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/concrete-step.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/grass-step.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/gravel-step.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/metal-step.mp3",
+    "./trackers/paranormal-tracker/footstep-clips/wood-step.mp3",
     "./",
     "./index.html",
     "./app-config.js",
@@ -16,8 +305,36 @@ const APP_SHELL = [
     "./js/backup.js",
     "./js/tracker-host.js",
     "./js/knowledge-data.js",
+    "./js/ghost-profiles.js",
+    "./js/character-profiles.js",
+    "./js/equipment-guide.js",
+    "./assets/equipment/spirit-box.png",
+    "./assets/equipment/blank-book.png",
+    "./assets/equipment/digital-geiger.png",
+    "./assets/equipment/digital-thermo.png",
+    "./assets/equipment/cross.png",
+    "./assets/equipment/uv-flashlight.png",
+    "./js/audio-reference.js",
+    "./trackers/affixer-matrix/response-audio.js",
+    "./assets/tarot/death.png",
+    "./assets/tarot/the-hanged-man.png",
+    "./assets/tarot/the-fool.png",
+    "./assets/tarot/the-star.png",
+    "./js/mechanics-reference.js",
+    "./js/location-reference.js",
+    "./assets/evidence-icons/emf.png",
+    "./assets/evidence-icons/thermal.png",
+    "./assets/evidence-icons/radiation.png",
+    "./assets/evidence-icons/uv.png",
+    "./assets/evidence-icons/audio.png",
+    "./assets/evidence-icons/writing.png",
+    "./assets/evidence-icons/orb.png",
+    "./assets/artifacts/illustration-1.png",
+    "./assets/artifacts/illustration-2.png",
+    "./assets/artifacts/illustration-3.png",
     "./js/search.js",
     "./js/app-updates.js",
+    "./js/speed-guide.js",
     "./js/app.js",
     "./manifest.webmanifest",
     "./assets/the-other-side-home.png",
@@ -35,6 +352,8 @@ const APP_SHELL = [
     "./assets/icons/app-512.png",
     "./assets/icons/apple-touch-icon.png",
     "./trackers/paranormal-tracker/Index.html",
+    "./trackers/paranormal-tracker/footstep-profile.js",
+    "./trackers/paranormal-tracker/footsteps.js",
     "./trackers/paranormal-tracker/manifest.webmanifest",
     "./trackers/paranormal-tracker/service-worker.js",
     "./trackers/paranormal-tracker/TOS_Cheat_Sheet_QB.png",
@@ -47,17 +366,17 @@ const APP_SHELL = [
     "./trackers/affixer-matrix/GOlvl3.1.png",
     "./trackers/affixer-matrix/GOlvl3.2.png",
     "./trackers/affixer-matrix/GOlvl3listo.png",
-    "./trackers/affixer-matrix/UV_1.1.webp",
-    "./trackers/affixer-matrix/UV_1.2.webp",
-    "./trackers/affixer-matrix/UV_1.3.webp",
-    "./trackers/affixer-matrix/UV_1.webp",
-    "./trackers/affixer-matrix/UV_2.1.webp",
-    "./trackers/affixer-matrix/UV_2.2.webp",
-    "./trackers/affixer-matrix/UV_2.3.webp",
-    "./trackers/affixer-matrix/UV_2.webp",
-    "./trackers/affixer-matrix/UV_3.1.webp",
-    "./trackers/affixer-matrix/UV_3.2.webp",
-    "./trackers/affixer-matrix/UV_3.webp",
+
+
+
+
+
+
+
+
+
+
+
     "./trackers/affixer-matrix/Writing_1.1.webp",
     "./trackers/affixer-matrix/Writing_1.2.webp",
     "./trackers/affixer-matrix/Writing_1.webp",
@@ -68,94 +387,99 @@ const APP_SHELL = [
     "./trackers/affixer-matrix/Writing_3.1.webp",
     "./trackers/affixer-matrix/Writing_3.webp",
     "./trackers/affixer-matrix/cleanse.html",
+    "./trackers/affixer-matrix/evidence-guide.js",
+    "./trackers/affixer-matrix/evidence-art/orb-1.png",
+    "./trackers/affixer-matrix/evidence-art/orb-2.png",
+    "./trackers/affixer-matrix/evidence-art/orb-3.png",
+    "./trackers/affixer-matrix/evidence-art/writing-1-1.png",
+    "./trackers/affixer-matrix/evidence-art/writing-1-2.png",
+    "./trackers/affixer-matrix/evidence-art/writing-1-3.png",
+    "./trackers/affixer-matrix/evidence-art/writing-1-4.png",
+    "./trackers/affixer-matrix/evidence-art/writing-2-1.png",
+    "./trackers/affixer-matrix/evidence-art/writing-2-2.png",
+    "./trackers/affixer-matrix/evidence-art/writing-2-3.png",
+    "./trackers/affixer-matrix/evidence-art/writing-2-4.png",
+    "./trackers/affixer-matrix/evidence-art/writing-3-1.png",
+    "./trackers/affixer-matrix/evidence-art/writing-3-2.png",
+    "./trackers/affixer-matrix/evidence-art/writing-3-3.png",
+    "./trackers/affixer-matrix/evidence-art/writing-3-4.png",
     "./trackers/affixer-matrix/icons/app-192.png",
     "./trackers/affixer-matrix/icons/app-512.png",
     "./trackers/affixer-matrix/icons/apple-touch-icon.png",
     "./trackers/affixer-matrix/manifest.webmanifest",
     "./trackers/affixer-matrix/service-worker.js"
 ];
+const ENTRY_ROUTES = [
+    ["./", "./index.html"],
+    ["./index.html", "./index.html"],
+    ["./trackers/paranormal-tracker/", "./trackers/paranormal-tracker/Index.html"],
+    ["./trackers/paranormal-tracker/Index.html", "./trackers/paranormal-tracker/Index.html"],
+    ["./trackers/affixer-matrix/", "./trackers/affixer-matrix/cleanse.html"],
+    ["./trackers/affixer-matrix/cleanse.html", "./trackers/affixer-matrix/cleanse.html"]
+];
 
-self.addEventListener("install", (event) => {
-    event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
-    );
-    self.skipWaiting();
+// Only this registration's known shell URLs may enter its cache. Older unscoped
+// caches are deliberately left alone: another application may still own them.
+const SCOPE = new URL(self.registration.scope);
+const CACHE_PREFIX = `vw-scope:${encodeURIComponent(SCOPE.href)}:`;
+const CACHE_NAME = `${CACHE_PREFIX}${RELEASE}`;
+const SHELL_URLS = new Set(APP_SHELL.map(path => new URL(path, SCOPE).href));
+const ENTRY_URLS = new Map(ENTRY_ROUTES.map(([route, entry]) => [new URL(route, SCOPE).pathname, new URL(entry, SCOPE).href]));
+
+self.addEventListener("install", event => {
+    event.waitUntil(caches.open(CACHE_NAME)
+        .then(cache => cache.addAll(APP_SHELL))
+        .then(() => self.skipWaiting()));
 });
 
-self.addEventListener("activate", (event) => {
-    event.waitUntil(
-        caches.keys().then((keys) => Promise.all(
-            keys
-                .filter((key) => {
-                    const legacyTrackerCache = LEGACY_TRACKER_CACHE_PREFIXES.some((prefix) => key.startsWith(prefix));
-                    return (key.startsWith("tos-all-in-one-") || key.startsWith("veilwatch-") || legacyTrackerCache) && key !== CACHE_NAME;
-                })
-                .map((key) => caches.delete(key))
-        ))
-    );
-    self.clients.claim();
+self.addEventListener("activate", event => {
+    event.waitUntil(caches.keys()
+        .then(keys => Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+            .map(key => caches.delete(key))))
+        .then(() => self.clients.claim()));
 });
 
-self.addEventListener("fetch", (event) => {
-    if (event.request.method !== "GET") {
-        return;
+async function networkResponse(request, key, cache) {
+    const response = await fetch(request);
+    // HTTP error pages and redirects must never replace known-good offline content.
+    if (response && response.ok && response.type === "basic" && !response.redirected) {
+        try { await cache.put(key, response.clone()); }
+        catch (error) { console.warn("Veilwatch offline cache write failed", error); }
     }
+    return response;
+}
 
-    const requestUrl = new URL(event.request.url);
-    if (requestUrl.origin !== self.location.origin) {
-        return;
+async function respond(request, key, networkFirst) {
+    let cache;
+    try { cache = await caches.open(CACHE_NAME); }
+    catch (error) { return fetch(request); }
+    if (!networkFirst) {
+        const cached = await cache.match(key);
+        if (cached) return cached;
     }
-
-    if (event.request.mode === "navigate") {
-        const isParanormalTrackerNavigation = requestUrl.pathname.endsWith("/trackers/paranormal-tracker/Index.html") ||
-            requestUrl.pathname.endsWith("/trackers/paranormal-tracker/");
-        const isAffixerMatrixNavigation = requestUrl.pathname.endsWith("/trackers/affixer-matrix/cleanse.html") ||
-            requestUrl.pathname.endsWith("/trackers/affixer-matrix/");
-        let fallback = "./index.html";
-        if (isParanormalTrackerNavigation) fallback = "./trackers/paranormal-tracker/Index.html";
-        if (isAffixerMatrixNavigation) fallback = "./trackers/affixer-matrix/cleanse.html";
-
-        event.respondWith(
-            fetch(event.request)
-                .then((response) => {
-                    if (response && response.ok) {
-                        const copy = response.clone();
-                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-                    }
-                    return response;
-                })
-                .catch(() => caches.match(event.request).then((cached) => cached || caches.match(fallback)))
-        );
-        return;
+    try { return await networkResponse(request, key, cache); }
+    catch (error) {
+        const cached = await cache.match(key);
+        if (cached) return cached;
+        throw error;
     }
+}
 
-    const isAppCode = /\.(?:js|css|webmanifest)$/.test(requestUrl.pathname);
-    if (isAppCode) {
-        // Online: load the current GitHub release. Offline: fall back to the cached release.
-        event.respondWith(
-            fetch(event.request)
-                .then((response) => {
-                    if (response && response.ok && response.type === "basic" && event.request.cache !== "no-store") {
-                        const copy = response.clone();
-                        event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)));
-                    }
-                    return response;
-                })
-                .catch(() => caches.match(event.request))
-        );
-        return;
+self.addEventListener("fetch", event => {
+    const request = event.request;
+    // Update checks with no-store must reach the network, not report stale versions.
+    if (request.method !== "GET" || request.cache === "no-store") return;
+    const url = new URL(request.url);
+    if (url.origin !== SCOPE.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
+    // Ignore unknown URLs and queries on assets; never cache a private/foreign path.
+    let key;
+    if (request.mode === "navigate") {
+        key = ENTRY_URLS.get(url.pathname);
+        if (!key || url.search) return;
+    } else {
+        if (url.search || !SHELL_URLS.has(url.href)) return;
+        key = url.href;
     }
-
-    event.respondWith(
-        caches.match(event.request).then((cached) => {
-            if (cached) return cached;
-            return fetch(event.request).then((response) => {
-                if (response && response.ok && response.type === "basic") {
-                    const copy = response.clone();
-                    event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)));
-                }
-                return response;
-            });
-        })
-    );
+    const networkFirst = request.mode === "navigate" || /\.(?:js|css|webmanifest)$/.test(url.pathname);
+    event.respondWith(respond(request, key, networkFirst));
 });

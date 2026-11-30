@@ -1,0 +1,37 @@
+# Veilwatch
+
+Veilwatch is an unofficial companion for **The Other Side**, designed to help you investigate paranormal activity, narrow down ghost candidates, and look up evidence, equipment, and gameplay information.
+
+[Open Veilwatch](https://p8riot.github.io/Veilwatch/)
+
+## Features
+
+- Paranormal Tracker and Affixer Matrix with evidence and behavior filters.
+- Ghost encyclopedia, equipment guides, evidence images, and searchable references.
+- Spirit Box responses, equipment sounds, and surface-based footstep speed comparisons.
+- Field tools, investigation notes, settings, and local data backups.
+- Browser-based access with offline support and installation on compatible browsers.
+
+## Using Veilwatch
+
+Open the website in a browser and choose a tool from the home screen. No Veilwatch account is required. On compatible browsers, use the browser's install option to add the app to your device. Settings and notes are stored locally; export a backup in Settings before switching devices or clearing browser data.
+
+## What's new in v1.26.9
+
+- Expanded ghost, equipment, character, artifact, location, and gameplay references.
+- Improved equipment instructions, images, prices where available, and individually playable sounds.
+- Added a larger sound library, Spirit Box examples, and selectable surface and speed footstep comparisons with 5-second, 10-second, and continuous playback.
+- Updated UV marking references and added writing, UV, and ghost orb examples to the relevant equipment guides.
+- Improved navigation, search, settings, notes, backup safeguards, and offline support.
+- Preserved the familiar Paranormal Tracker and Affixer Matrix filtering behavior.
+- Simplified the About section.
+
+Game information and prices may change with updates. Footstep timing is estimated; KII EMF tones are recreated examples. Use multiple clues rather than identifying a ghost from sound alone.
+
+## Credits and permissions
+
+Created by [p8riot](https://linktr.ee/p8riot). Built using the p8Core App Builder.
+
+Veilwatch is an independent fan project and is not affiliated with, sponsored by, or endorsed by The Other Side, its developers, publishers, or rights holders. Game-related names, trademarks, artwork, and other third-party materials belong to their respective owners.
+
+Original Veilwatch materials © 2026 p8riot. All rights reserved. No permission is granted to copy, reproduce, modify, redistribute, republish, sell, or commercially exploit Veilwatch or its original code, design, or content without prior written permission, except as permitted by law or an applicable license.

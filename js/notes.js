@@ -64,8 +64,9 @@
         };
     }
 
-    function readPersistentCollection() {
-        const raw = storage.readJson(persistentKey, null);
+    function readPersistentCollection(snapshot = null) {
+        const raw = snapshot ? (snapshot.raw === null ? null : JSON.parse(snapshot.raw)) : storage.readJson(persistentKey, null);
+        if (snapshot && (!snapshot.ok || (snapshot.raw !== null && !Array.isArray(raw?.items)))) throw Error("Invalid or unreadable notes");
         const items = Array.isArray(raw?.items) ? raw.items : [];
 
         return {
@@ -76,11 +77,17 @@
         };
     }
 
-    function writePersistentCollection(collection) {
-        return storage.writeJson(persistentKey, {
-            schemaVersion: config.userDataSchema,
-            items: collection.items.map(normalizePersistentNote)
-        });
+    function collectionRaw(collection) {
+        return JSON.stringify({ schemaVersion: config.userDataSchema, items: collection.items.map(normalizePersistentNote) });
+    }
+
+    function writePersistentCollection(collection, expected) {
+        return storage.writeChecked(persistentKey, collectionRaw(collection), expected);
+    }
+
+    function mutationCollection(expected) {
+        if (!expected?.ok) return null;
+        try { return readPersistentCollection(expected); } catch (_) { return null; }
     }
 
     function emitChanged(detail) {
@@ -102,14 +109,15 @@
         return readPersistentCollection().items.find((item) => item.id === id) || null;
     }
 
-    function savePersistentNote(input) {
+    function savePersistentNote(input, expected = storage.readRaw(persistentKey)) {
         const incoming = input && typeof input === "object" ? input : {};
         const hasUserContent = String(incoming.title || "").trim() || String(incoming.body || "").trim();
         if (!hasUserContent) {
             return { ok: false, reason: "empty-note" };
         }
 
-        const collection = readPersistentCollection();
+        const collection = mutationCollection(expected);
+        if (!collection) return { ok: false, reason: "invalid-saved-notes" };
         const existingIndex = incoming.id
             ? collection.items.findIndex((item) => item.id === incoming.id)
             : -1;
@@ -129,7 +137,7 @@
             collection.items.push(note);
         }
 
-        const result = writePersistentCollection(collection);
+        const result = writePersistentCollection(collection, expected);
         if (result.ok) {
             emitChanged({ type: "persistent-save", id: note.id });
         }
@@ -137,14 +145,17 @@
         return { ...result, note };
     }
 
-    function deletePersistentNote(id) {
-        const collection = readPersistentCollection();
+    function deletePersistentNote(id, expected = storage.readRaw(persistentKey)) {
+        const collection = mutationCollection(expected);
+        if (!collection) return { ok: false, reason: "invalid-saved-notes" };
+        const current = storage.readRaw(persistentKey);
+        if (!current.ok || current.raw !== expected.raw) return { ok: false, reason: "storage-conflict" };
         const nextItems = collection.items.filter((item) => item.id !== id);
         if (nextItems.length === collection.items.length) {
             return { ok: true, removed: false };
         }
 
-        const result = writePersistentCollection({ ...collection, items: nextItems });
+        const result = writePersistentCollection({ ...collection, items: nextItems }, expected);
         if (result.ok) {
             emitChanged({ type: "persistent-delete", id });
         }
@@ -152,8 +163,8 @@
         return { ...result, removed: result.ok };
     }
 
-    function clearPersistentNotes() {
-        const result = storage.remove(persistentKey);
+    function clearPersistentNotes(expected = storage.readRaw(persistentKey)) {
+        const result = storage.writeChecked(persistentKey, null, expected);
         if (result.ok) {
             emitChanged({ type: "persistent-clear" });
         }
@@ -198,8 +209,14 @@
         return candidate;
     }
 
-    function mergePersistentNotes(items) {
-        const collection = readPersistentCollection();
+    function preparePersistentImport(items, mode, expected) {
+        if (!expected?.ok) return { ok: false, reason: "storage-read-failed" };
+        if (mode === "replace") {
+            const incoming = normalizeImportedNotes(items);
+            return { ok: true, raw: collectionRaw({ items: incoming }), total: incoming.length };
+        }
+        const collection = mutationCollection(expected);
+        if (!collection) return { ok: false, reason: "invalid-saved-notes" };
         const incoming = normalizeImportedNotes(items);
         const usedIds = new Set(collection.items.map((item) => item.id));
         const byId = new Map(collection.items.map((item) => [item.id, item]));
@@ -230,25 +247,24 @@
             conflictsPreserved += 1;
         });
 
-        const result = writePersistentCollection(collection);
-        if (result.ok) {
-            emitChanged({ type: "persistent-import-merge", added, duplicates, conflictsPreserved });
-        }
-
-        return { ...result, added, duplicates, conflictsPreserved, total: collection.items.length };
+        return { ok: true, raw: collectionRaw(collection), added, duplicates, conflictsPreserved, total: collection.items.length };
     }
 
-    function replacePersistentNotes(items) {
-        const incoming = normalizeImportedNotes(items);
-        const result = writePersistentCollection({
-            schemaVersion: config.userDataSchema,
-            items: incoming
-        });
-        if (result.ok) {
-            emitChanged({ type: "persistent-import-replace", total: incoming.length });
-        }
-        return { ...result, total: incoming.length };
+    function notifyImport(mode, result) {
+        emitChanged({ type: `persistent-import-${mode}`, total: result.total, added: result.added, duplicates: result.duplicates, conflictsPreserved: result.conflictsPreserved });
     }
+
+    function importPersistentNotes(items, mode) {
+        const expected = storage.readRaw(persistentKey);
+        const plan = preparePersistentImport(items, mode, expected);
+        if (!plan.ok) return plan;
+        const result = storage.writeChecked(persistentKey, plan.raw, expected);
+        if (result.ok) notifyImport(mode, plan);
+        return { ...plan, ...result };
+    }
+
+    function mergePersistentNotes(items) { return importPersistentNotes(items, "merge"); }
+    function replacePersistentNotes(items) { return importPersistentNotes(items, "replace"); }
 
     // ============================================================================
     // [JS-NOTES-03] TRACKER-SPECIFIC INVESTIGATION NOTES
@@ -270,14 +286,15 @@
         };
     }
 
-    function saveInvestigationNote(tracker, body) {
+    function saveInvestigationNote(tracker, body, expected) {
         if (!validTracker(tracker)) {
             return { ok: false, reason: "invalid-tracker" };
         }
 
+        expected ??= storage.readRaw(investigationKeys[tracker]);
         const normalizedBody = typeof body === "string" ? body.slice(0, 50000) : "";
         if (!normalizedBody.trim()) {
-            return clearInvestigationNote(tracker);
+            return clearInvestigationNote(tracker, expected);
         }
 
         const value = {
@@ -286,31 +303,24 @@
             body: normalizedBody,
             updatedAt: nowIso()
         };
-        const result = storage.writeJson(investigationKeys[tracker], value);
+        const result = storage.writeChecked(investigationKeys[tracker], JSON.stringify(value), expected);
         if (result.ok) {
-            emitChanged({ type: "investigation-save", tracker });
+            emitChanged({ type: "investigation-save", tracker, raw: result.raw });
         }
         return { ...result, value };
     }
 
-    function clearInvestigationNote(tracker) {
+    function clearInvestigationNote(tracker, expected) {
         if (!validTracker(tracker)) {
             return { ok: false, reason: "invalid-tracker" };
         }
 
-        const result = storage.remove(investigationKeys[tracker]);
+        const result = storage.writeChecked(investigationKeys[tracker], null, expected ?? storage.readRaw(investigationKeys[tracker]));
         if (result.ok) {
-            emitChanged({ type: "investigation-clear", tracker });
+            emitChanged({ type: "investigation-clear", tracker, raw: result.raw });
         }
         return result;
     }
-
-    window.addEventListener("tos:tracker-reset", (event) => {
-        const tracker = event.detail?.tracker;
-        if (validTracker(tracker)) {
-            clearInvestigationNote(tracker);
-        }
-    });
 
     // ============================================================================
     // [JS-NOTES-04] PUBLIC API
@@ -323,6 +333,8 @@
         savePersistentNote,
         deletePersistentNote,
         clearPersistentNotes,
+        preparePersistentImport,
+        notifyImport,
         mergePersistentNotes,
         replacePersistentNotes,
         getInvestigationNote,

@@ -11,6 +11,7 @@
     let previouslyControlled = false;
     let lastCheck = 0;
     let checking = false;
+    let applying = false;
 
     function isNewerVersion(candidate) {
         const parse = (value) => /^\d+\.\d+\.\d+$/.test(value)
@@ -27,6 +28,10 @@
     }
 
     function hasUnsavedWork() {
+        // These screens can hold unsaved form values, selected backup files,
+        // in-flight imports or transient practice tools even with focus elsewhere.
+        if (["settings", "notes", "field-tools"].includes(document.body?.dataset.route)) return true;
+        if (window.tosTrackerHost?.hasConflict?.()) return true;
         if (document.querySelector("#noteDirtyStatus")?.textContent.trim() === "Unsaved changes") {
             return true;
         }
@@ -43,12 +48,23 @@
         return false;
     }
 
-    function applyOnReturn() {
-        if (!refreshPending || document.visibilityState !== "visible" || hasUnsavedWork()) {
-            return;
+    async function applyOnReturn() {
+        if (applying || !refreshPending || document.visibilityState !== "visible" || hasUnsavedWork()) return;
+        applying = true;
+        try {
+            const host = window.tosTrackerHost;
+            if (host) {
+                const sync = await host.prepareRecovery();
+                if (!sync.ok || document.visibilityState !== "visible" || hasUnsavedWork() || !host.consumeRecoveryLease(sync.lease)) return;
+            }
+            if (document.visibilityState !== "visible" || hasUnsavedWork()) return;
+            refreshPending = false;
+            window.location.reload();
+        } catch (_) {
+            // Keep pending update and local work when synchronization fails.
+        } finally {
+            applying = false;
         }
-        refreshPending = false;
-        window.location.reload();
     }
 
     async function checkForUpdates() {

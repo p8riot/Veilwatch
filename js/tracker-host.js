@@ -27,6 +27,161 @@
     const runtimes = new Map();
     let activeTracker = null;
     let parkingRoot = null;
+    let recoverySequence = 0;
+    let recoveryPending = null;
+    let recoveryLease = null;
+    let topology = 0;
+
+    function topologyChanged() {
+        topology += 1;
+        recoveryLease = null;
+        if (recoveryPending) recoveryPending.finish(false);
+    }
+
+    // A hosted tracker owns only the exact storage value it last loaded or wrote.
+    // This is optimistic conflict detection, not an atomic multi-tab transaction.
+    function notifyConflict(runtime) {
+        window.dispatchEvent(new CustomEvent("tos:tracker-conflict", {
+            detail: { tracker: runtime.key }
+        }));
+    }
+
+    function markConflict(runtime, reason) {
+        if (!runtime.conflict) {
+            runtime.conflict = reason;
+            topologyChanged();
+            notifyConflict(runtime);
+        }
+        return false;
+    }
+
+    function checkCurrent(runtime) {
+        if (runtime.conflict) return false;
+        const current = storage.readRaw(runtime.definition.storageKey);
+        if (!current.ok) return markConflict(runtime, "storage-unreadable");
+        if (current.raw !== runtime.expectedRaw) return markConflict(runtime, "saved-state-changed");
+        return true;
+    }
+
+    function captureDraft(runtime, state) {
+        if (!state || typeof state !== "object" || Array.isArray(state)) return;
+        // Keep the first conflicting snapshot as well as the latest, so a later
+        // reset inside the frame cannot erase all recovery evidence.
+        const first = !runtime.firstDraft;
+        if (first) runtime.firstDraft = state;
+        runtime.latestDraft = state;
+        if (first) notifyConflict(runtime);
+    }
+
+    function saveState(runtime, state) {
+        if (!checkCurrent(runtime)) {
+            captureDraft(runtime, state);
+            return false;
+        }
+        const result = storage.writeJson(runtime.definition.storageKey, state);
+        const expected = JSON.stringify(state);
+        const readback = storage.readRaw(runtime.definition.storageKey);
+        if (!result.ok || !readback.ok || readback.raw !== expected) {
+            markConflict(runtime, "storage-write-unverified");
+            captureDraft(runtime, state);
+            return false;
+        }
+        runtime.expectedRaw = expected;
+        runtime.lastSaved = state;
+        return true;
+    }
+
+    function hasConflict() {
+        for (const runtime of runtimes.values()) {
+            if (runtime.conflict || (runtime.ready && !checkCurrent(runtime))) return true;
+        }
+        return false;
+    }
+
+    function getConflicts() {
+        return [...runtimes.values()].filter(runtime => runtime.conflict).map(runtime => ({
+            tracker: runtime.key,
+            title: runtime.definition.title,
+            reason: runtime.conflict,
+            hasDraft: Boolean(runtime.firstDraft || runtime.lastSaved)
+        }));
+    }
+
+    function conflictDraft(key) {
+        const runtime = runtimes.get(key);
+        if (!runtime?.conflict || !(runtime.firstDraft || runtime.lastSaved)) return null;
+        return {
+            format: "veilwatch-conflicting-tracker-draft",
+            recoveryFormatVersion: 1,
+            tracker: key,
+            reason: runtime.conflict,
+            createdAt: new Date().toISOString(),
+            lastSavedInThisTab: runtime.lastSaved || null,
+            firstConflictingDraft: runtime.firstDraft || null,
+            latestConflictingDraft: runtime.latestDraft || null
+        };
+    }
+
+    // Observe changes promptly; compare again before every write even when the
+    // storage event has not arrived. A conflict stays latched until page reload.
+    window.addEventListener("storage", event => {
+        if (event.storageArea && event.storageArea !== window.localStorage) return;
+        for (const runtime of runtimes.values()) {
+            if (!runtime.ready || runtime.conflict) continue;
+            const fullKey = `${window.tosAllInOneConfig.storageNamespace}:${runtime.definition.storageKey}`;
+            if (event.key === null || event.key === fullKey) checkCurrent(runtime);
+        }
+    });
+
+    window.addEventListener("tos:notes-changed", event => {
+        const detail = event.detail;
+        const runtime = runtimes.get(detail?.tracker);
+        if (runtime && !runtime.conflict && ["investigation-save", "investigation-clear"].includes(detail.type)) runtime.noteExpected = { ok: true, raw: detail.raw };
+    });
+
+    window.addEventListener("beforeunload", event => {
+        if (!getConflicts().length) return;
+        event.preventDefault();
+        event.returnValue = "";
+    });
+
+    function prepareRecovery() {
+        if (activeTracker || recoveryPending || hasConflict()) return Promise.resolve({ ok: false });
+        recoveryLease = null;
+        const expected = new Set(runtimes.values());
+        if ([...expected].some(runtime => !runtime.ready)) return Promise.resolve({ ok: false });
+        const id = `recovery-${++recoverySequence}`;
+        const startTopology = topology;
+        return new Promise(resolve => {
+            const finish = ok => {
+                if (recoveryPending?.id !== id) return;
+                window.clearTimeout(recoveryPending.timer);
+                recoveryPending = null;
+                const valid = ok && !activeTracker && topology === startTopology;
+                recoveryLease = valid ? { id, topology } : null;
+                resolve({ ok: valid, lease: recoveryLease });
+            };
+            recoveryPending = { id, expected, finish, timer: window.setTimeout(() => finish(false), 3000) };
+            if (!expected.size) return finish(true);
+            for (const runtime of expected) {
+                if (!post(runtime, { type: "tos:request-state", tracker: runtime.key, requestId: id })) return finish(false);
+            }
+        });
+    }
+
+    function consumeRecoveryLease(lease) {
+        const valid = !!lease && lease === recoveryLease && !activeTracker && topology === lease.topology && !hasConflict();
+        recoveryLease = null;
+        return valid;
+    }
+
+    function retireRecoveryFrames() {
+        const previous = [...runtimes.values()];
+        runtimes.clear();
+        activeTracker = null;
+        topologyChanged();
+        for (const runtime of previous) runtime.iframe.remove();
+    }
 
     function ensureParkingRoot() {
         if (parkingRoot) return parkingRoot;
@@ -55,14 +210,19 @@
             definition,
             iframe,
             loaded: false,
-            ready: false
+            ready: false,
+            expectedRaw: null,
+            conflict: null,
+            lastSaved: null,
+            firstDraft: null,
+            latestDraft: null
         };
 
         iframe.addEventListener("load", () => {
             runtime.loaded = true;
-            sendRestore(runtime);
         });
 
+        topologyChanged();
         runtimes.set(key, runtime);
         return runtime;
     }
@@ -83,8 +243,25 @@
     }
 
     function sendRestore(runtime) {
-        const saved = storage.readJson(runtime.definition.storageKey, null);
-        post(runtime, {
+        let saved;
+        if (runtime.conflict || (runtime.ready && !checkCurrent(runtime))) {
+            // A frame can be reloaded during reparenting. Restore its local draft,
+            // not the other tab's saved state; writes remain blocked.
+            saved = runtime.latestDraft || runtime.firstDraft || runtime.lastSaved;
+        } else {
+            const current = storage.readRaw(runtime.definition.storageKey);
+            if (!current.ok) return markConflict(runtime, "storage-unreadable");
+            try {
+                saved = current.raw === null ? null : JSON.parse(current.raw);
+                if (current.raw !== null && (!saved || typeof saved !== "object" || Array.isArray(saved))) throw Error("Invalid stored state");
+            } catch (_) {
+                return markConflict(runtime, "stored-state-invalid");
+            }
+            runtime.expectedRaw = current.raw;
+            runtime.lastSaved = saved;
+            if (!runtime.ready) runtime.noteExpected = storage.readRaw(`notes:investigation:${runtime.key}`);
+        }
+        return post(runtime, {
             type: "tos:restore-state",
             tracker: runtime.key,
             componentVersion: runtime.definition.version,
@@ -100,10 +277,21 @@
     }
 
     function clearSavedState(runtime) {
-        storage.remove(runtime.definition.storageKey);
+        if (!checkCurrent(runtime)) return false;
+        const noteKey = `notes:investigation:${runtime.key}`;
+        const currentNote = storage.readRaw(noteKey);
+        if (!runtime.noteExpected?.ok || !currentNote.ok || currentNote.raw !== runtime.noteExpected.raw) return markConflict(runtime, "saved-note-changed");
+        const result = storage.applyChanges([
+            { key: runtime.definition.storageKey, raw: runtime.expectedRaw, nextRaw: null },
+            { key: noteKey, raw: currentNote.raw, nextRaw: null }
+        ]);
+        if (!result.ok) return markConflict(runtime, "storage-reset-unverified");
+        runtime.expectedRaw = null;
+        runtime.noteExpected = { ok: true, raw: null };
         window.dispatchEvent(new CustomEvent("tos:tracker-reset", {
             detail: { tracker: runtime.key }
         }));
+        return true;
     }
 
     function runtimeForSource(source) {
@@ -128,18 +316,30 @@
 
         switch (message.type) {
             case "tos:tracker-ready":
-                runtime.ready = true;
-                sendRestore(runtime);
+                topologyChanged();
+                runtime.ready = sendRestore(runtime);
                 break;
 
             case "tos:tracker-state":
-                if (message.state && typeof message.state === "object") {
-                    storage.writeJson(runtime.definition.storageKey, message.state);
+                if (!runtime.ready) break;
+                {
+                    const correlated = !!recoveryPending && recoveryPending.id === message.requestId && recoveryPending.expected.has(runtime);
+                    const valid = message.state && typeof message.state === "object" && !Array.isArray(message.state) &&
+                        (!correlated || window.tosBackup.validTrackerState(runtime.key, message.state));
+                    const saved = valid && saveState(runtime, message.state);
+                    if (correlated && recoveryPending) {
+                        if (!saved) recoveryPending.finish(false);
+                        else {
+                            recoveryPending.expected.delete(runtime);
+                            if (!recoveryPending.expected.size) recoveryPending.finish(true);
+                        }
+                    }
                 }
                 break;
 
             case "tos:tracker-reset":
-                clearSavedState(runtime);
+                topologyChanged();
+                if (runtime.ready) clearSavedState(runtime);
                 break;
 
             case "tos:navigate":
@@ -149,7 +349,8 @@
                             tracker: runtime.key,
                             route: message.route,
                             action: typeof message.action === "string" ? message.action : null,
-                            mapName: typeof message.mapName === "string" ? message.mapName : null
+                            mapName: typeof message.mapName === "string" ? message.mapName : null,
+                            ghostName: runtime.key === "paranormal-tracker" && typeof message.ghostName === "string" ? message.ghostName : null
                         }
                     }));
                 }
@@ -174,11 +375,11 @@
         const runtime = getRuntime(key);
         if (!runtime || !mountPoint) return false;
 
+        topologyChanged();
         parkActiveTracker(key);
         mountPoint.replaceChildren(runtime.iframe);
         activeTracker = key;
 
-        if (runtime.loaded) sendRestore(runtime);
         return true;
     }
 
@@ -188,7 +389,16 @@
         for (const [key, runtime] of runtimes) {
             if (key === exceptKey) continue;
             if (runtime.iframe.isConnected && runtime.iframe.parentElement !== parking) {
+                if (key === "paranormal-tracker") {
+                    // Stop local audio before the frame is hidden or reparented.
+                    try { runtime.iframe.contentWindow?.veilwatchFootsteps?.stop(); } catch {}
+                    post(runtime, { type: "tos:pause-footsteps", tracker: key });
+                }
                 requestState(runtime);
+                if (key === "affixer-matrix") {
+                    try { runtime.iframe.contentWindow?.veilwatchResponseAudio?.stop(); } catch {}
+                    post(runtime, { type: "tos:pause-response-audio", tracker: key });
+                }
                 parking.appendChild(runtime.iframe);
             }
         }
@@ -209,6 +419,7 @@
 
     function resetHostedTracker(key) {
         const runtime = runtimes.get(key);
+        if (runtime && (!runtime.ready || !checkCurrent(runtime))) return false;
         if (runtime?.loaded) {
             post(runtime, { type: "tos:reset-tracker", tracker: key });
         }
@@ -217,7 +428,13 @@
         if (runtime) {
             clearSavedState(runtime);
         } else if (definition) {
-            storage.remove(definition.storageKey);
+            const noteKey = `notes:investigation:${key}`;
+            const state = storage.readRaw(definition.storageKey);
+            const note = storage.readRaw(noteKey);
+            if (!state.ok || !note.ok || !storage.applyChanges([
+                { key: definition.storageKey, raw: state.raw, nextRaw: null },
+                { key: noteKey, raw: note.raw, nextRaw: null }
+            ]).ok) return false;
             window.dispatchEvent(new CustomEvent("tos:tracker-reset", {
                 detail: { tracker: key }
             }));
@@ -248,6 +465,12 @@
             const runtime = runtimes.get(activeTracker);
             return { ok: requestState(runtime) };
         },
-        resetAllHostedTrackers
+        resetAllHostedTrackers,
+        prepareRecovery,
+        consumeRecoveryLease,
+        retireRecoveryFrames,
+        hasConflict,
+        getConflicts,
+        conflictDraft
     });
 })();
