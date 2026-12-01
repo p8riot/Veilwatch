@@ -16,6 +16,15 @@ Veilwatch is an unofficial companion for **The Other Side**, designed to help yo
 
 Open the website in a browser and choose a tool from the home screen. No Veilwatch account is required. On compatible browsers, use the browser's install option to add the app to your device. Settings and notes are stored locally; export a backup in Settings before switching devices or clearing browser data.
 
+## What's new in v1.27.1
+
+- Simplified the illustrated Cheat Sheet and clarified its wording. The updated image is available from both reference locations.
+
+## What's new in v1.27.0
+
+- Added the illustrated, downloadable Veilwatch Cheat Sheet to Reference and Paranormal Tracker Tools. The same file is available in both locations, with evidence assignments and ghost behavior guidance.
+- Preserved the v1.26.12 Wisp speed correction and existing investigation behavior.
+
 ## What's new in v1.26.9
 
 - Expanded ghost, equipment, character, artifact, location, and gameplay references.

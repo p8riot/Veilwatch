@@ -1501,6 +1501,23 @@ body[data-route="affixer-matrix"] .app-main {
     margin: 0;
 }
 
+.field-reference-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    text-align: center;
+}
+
+.field-reference-image {
+    display: block;
+    width: 100%;
+    max-width: 1055px;
+    height: auto;
+    margin: 16px auto;
+    border-radius: 8px;
+}
+
 .reference-article p:last-child {
     margin-bottom: 0;
 }

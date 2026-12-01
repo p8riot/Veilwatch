@@ -84,6 +84,13 @@
             aliases: ["footsteps", "metronome", "tap tempo", "cadence", "BPM"],
             target: { route: "field-tools", action: "speed-guide" }
         }));
+        items.push(makeItem({
+            id: "reference:cheat-sheet", filterType: "reference", group: "Reference",
+            title: "Veilwatch Cheat Sheet", subtitle: "Downloadable field reference",
+            body: "Ghost identification, base speed, LOS speed, interaction signatures, assigned and required evidence, Holy Water and hunt cooldowns.",
+            aliases: ["cheatsheet", "cheat sheet", "field reference", "download", "ghost guide"],
+            target: { route: "reference", view: "cheat-sheet" }
+        }));
         if (!knowledge) return Object.freeze(items);
 
         (knowledge.ghosts || []).forEach((ghost) => {

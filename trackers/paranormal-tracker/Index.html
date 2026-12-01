@@ -1101,6 +1101,21 @@ h1 {
 .cheatsheet-credit a:hover, .cheatsheet-credit a:focus-visible {
     text-decoration: underline;
 }
+.cheatsheet-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 8px 0;
+}
+.cheatsheet-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    text-decoration: none;
+    text-align: center;
+}
 .cheatsheet-image-link {
     display: block;
     width: 100%;
@@ -3054,9 +3069,7 @@ These rules intentionally appear later so they can override base rules.
                     <div class="tabs-nav">
                         <span class="tab-group-label">Gameplay</span>
                         <button class="tab-btn active" data-tab-id="notes" onclick="switchTab('notes')">Notes</button>
-                        <!-- TEMPORARILY HIDDEN: CheatSheet is awaiting an updated reference image.
-                        <button class="tab-btn" data-tab-id="cheatsheet" onclick="switchTab('cheatsheet')">CheatSheet</button>
-                        -->
+                        <button type="button" class="tab-btn" data-tab-id="cheatsheet" onclick="switchTab('cheatsheet')">Cheat Sheet</button>
                         <button class="tab-btn" data-tab-id="heart-rate" onclick="switchTab('heart-rate')">Heart Rate Calculator</button>
                         <button class="tab-btn" data-tab-id="spirit-box" onclick="switchTab('spirit-box')">Spirit Box Phrases</button>
                         <button class="tab-btn" data-tab-id="skia-audio" onclick="switchTab('skia-audio')">Skia Unique Audio</button>
@@ -3097,17 +3110,19 @@ These rules intentionally appear later so they can override base rules.
                             </div>
                         </div>
 
-                        <!-- TEMPORARILY HIDDEN: CheatSheet is awaiting an updated reference image.
                         <div class="ghost-card ref-card-cheatsheet" data-tab-panel="cheatsheet">
                             <div class="ghost-header">
-                                <div class="ghost-name" style="color: var(--accent);">CheatSheet</div>
+                                <div class="ghost-name" style="color: var(--accent);">Veilwatch Cheat Sheet</div>
                             </div>
-                            <div class="cheatsheet-credit">Provided by <a href="https://twitch.tv/quibble_bibble" target="_blank" rel="noopener noreferrer">Quibble_Bibble</a></div>
-                            <a class="cheatsheet-image-link" href="./TOS_Cheat_Sheet_QB.png" target="_blank" rel="noopener noreferrer" aria-label="Open CheatSheet image full size">
-                                <img class="cheatsheet-image" src="./TOS_Cheat_Sheet_QB.png" alt="The Other Side ghost identification cheat sheet provided by Quibble_Bibble" loading="lazy">
+                            <div class="cheatsheet-credit">Created by <a href="https://linktr.ee/p8riot" target="_blank" rel="noopener noreferrer">p8riot</a>. Game information may change with updates.</div>
+                            <div class="cheatsheet-actions">
+                                <a class="ref-mode-btn" href="./Veilwatch_Field_Reference.png" download="Veilwatch_Field_Reference.png">Download Cheat Sheet (PNG)</a>
+                                <a class="ref-mode-btn" href="./Veilwatch_Field_Reference.png" target="_blank" rel="noopener noreferrer">Open full size</a>
+                            </div>
+                            <a class="cheatsheet-image-link" href="./Veilwatch_Field_Reference.png" target="_blank" rel="noopener noreferrer" aria-label="Open Veilwatch Cheat Sheet full size">
+                                <img class="cheatsheet-image" src="./Veilwatch_Field_Reference.png" alt="Veilwatch illustrated ghost identification cheat sheet, including evidence assignments, ghost behaviors, speeds and hunt timing. Created by p8riot." loading="lazy" decoding="async">
                             </a>
                         </div>
-                        -->
 
                         <div class="ghost-card ref-card-hr" data-tab-panel="heart-rate">
                             <div class="ghost-header">
@@ -6961,7 +6976,7 @@ These rules intentionally appear later so they can override base rules.
         function switchTab(tabId, persist = true) {
             const tabs = document.querySelectorAll('.tabs-nav .tab-btn[data-tab-id]');
             const panels = document.querySelectorAll('.tabs-content > .ghost-card[data-tab-panel]');
-            const localTabs = new Set(['notes', 'heart-rate']);
+            const localTabs = new Set(['notes', 'heart-rate', 'cheatsheet']);
             const valid = localTabs.has(tabId) && [...tabs].some(tab => tab.dataset.tabId === tabId);
             const targetId = valid ? tabId : 'notes';
 
