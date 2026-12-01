@@ -175,7 +175,7 @@
                 <table><caption>Base speed</caption><thead><tr><th scope="col">Class</th><th scope="col">Reference</th></tr></thead><tbody>${rows("base")}</tbody></table>
                 <table><caption>LOS speed</caption><thead><tr><th scope="col">Class</th><th scope="col">Reference</th></tr></thead><tbody>${rows("los")}</tbody></table>
             </div>
-            <p class="speed-small">Earlier player notes disagree on fast base and slow LOS values. Puca can mimic hunt traits; Wisp has disputed classifications; Iblis appearance changes need separate cadence testing. Wraith silence does not mean zero movement speed.</p>
+            <p class="speed-small">Earlier player notes disagree on fast base and slow LOS values. Puca can mimic hunt traits; Wisp is normally Slow and moves faster in light; Iblis appearance changes need separate cadence testing. Wraith silence does not mean zero movement speed.</p>
             <p>For surface sounds and custom speed comparisons, open Footstep Audio in the Paranormal Tracker. Practice rhythms never eliminate ghosts.</p>
         </article>`;
     }

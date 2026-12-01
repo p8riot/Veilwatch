@@ -892,13 +892,11 @@
         "stats": [
             {
                 "label": "Hunt Base Speed",
-                "value": "Slow*",
-                "legacyClassification": "Medium"
+                "value": "Slow*"
             },
             {
                 "label": "Hunt Line-of-Sight Speed",
-                "value": "Slow*",
-                "legacyClassification": "Medium"
+                "value": "Slow*"
             },
             {
                 "label": "Hunt Line-of-Sight Range",

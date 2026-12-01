@@ -1195,8 +1195,8 @@ window.tosKnowledge = {
                 "Ghost Orb",
                 "Radiation"
             ],
-            "speed": "Medium",
-            "losspeed": "Medium",
+            "speed": "Slow",
+            "losspeed": "Slow",
             "los": "Far",
             "hw": "High",
             "cooldown": "Medium",
@@ -1220,23 +1220,24 @@ window.tosKnowledge = {
             "starred": [
                 "cooldown",
                 "hw",
+                "speed",
                 "losspeed"
             ],
             "conditionalSpeed": true,
             "speedProfile": {
                 "los": {
-                    "display": "Darkness: 2.70m/s | Light: 3.10m/s",
+                    "display": "Darkness: 2.42m/s (estimate) | Light: 3.10m/s (estimate)",
                     "categories": [
-                        "Medium",
+                        "Slow",
                         "Fast"
                     ],
                     "conditions": [
                         {
-                            "label": "Darkness",
-                            "cmps": 270
+                            "label": "Darkness (estimate)",
+                            "cmps": 242
                         },
                         {
-                            "label": "Light",
+                            "label": "Light (estimate)",
                             "cmps": 310
                         }
                     ]

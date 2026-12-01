@@ -2,7 +2,7 @@ window.tosAllInOneConfig = {
     productId: "veilwatch",
     productName: "Veilwatch",
     shortName: "Veilwatch",
-    version: "1.26.9",
+    version: "1.26.12",
     maturity: "Development",
     userDataSchema: 1,
     settingsSchema: 2,

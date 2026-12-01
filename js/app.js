@@ -1372,6 +1372,7 @@
                     </dl>
                     <h3>What's New</h3>
                     <ul class="knowledge-list">
+                        <li>Corrected Wisp base and line-of-sight speed to Slow, with faster movement in light.</li>
                         <li>Both investigation trackers in one companion, with candidate explanations, evidence guides and preserved investigation state.</li>
                         <li>Expanded ghost, character, equipment, location, artifact and gameplay references, with search and related entries.</li>
                         <li>Playable Spirit Box responses, grouped by ordinary evidence level and special responses, plus a wider Sound Library and authentic footstep samples.</li>

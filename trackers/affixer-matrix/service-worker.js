@@ -1,6 +1,6 @@
 "use strict";
 
-const RELEASE = "1.26.9";
+const RELEASE = "1.26.12";
 const APP_SHELL = [
     './evidence-art/uv-native-t-bloody-handprint-01-bc.png',
     './evidence-art/uv-native-t-bloody-handprint-03-bc.png',

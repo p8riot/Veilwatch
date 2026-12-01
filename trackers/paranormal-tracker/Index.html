@@ -4516,8 +4516,8 @@ These rules intentionally appear later so they can override base rules.
             {
                 name: "Wisp",
                 ev: ["Freezing", "Ghost Orb", "Radiation"],
-                speed: "Medium",
-                losspeed: "Medium",
+                speed: "Slow",
+                losspeed: "Slow",
                 los: "Far",
                 hw: "High",
                 cooldown: "Medium",
@@ -4531,19 +4531,19 @@ These rules intentionally appear later so they can override base rules.
                     "Cannot extinguish candles"
                 ],
                 tags: ["no-breaker", "lights-on", "no-extinguish", "can-light-candle", "radio-on", "radio-off"],
-                starred: ["cooldown", "hw", "losspeed"],
+                starred: ["cooldown", "hw", "speed", "losspeed"],
                 conditionalSpeed: true,
                 speedProfile: {
                     los: {
-                        display: "Darkness: 2.70m/s | Light: 3.10m/s",
-                        categories: ["Medium", "Fast"],
+                        display: "Darkness: 2.42m/s (estimate) | Light: 3.10m/s (estimate)",
+                        categories: ["Slow", "Fast"],
                         conditions: [
                             {
-                                label: "Darkness",
-                                cmps: 270
+                                label: "Darkness (estimate)",
+                                cmps: 242
                             },
                             {
-                                label: "Light",
+                                label: "Light (estimate)",
                                 cmps: 310
                             }
                         ]
