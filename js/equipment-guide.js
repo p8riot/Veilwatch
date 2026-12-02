@@ -22,7 +22,7 @@
             "equipment:kii-emf"
         ],
         "image": "./assets/equipment/emf-v.png",
-        "results": "Read the visual mG indicator and compare it with the EMF evidence guide.",
+        "results": "For Identify, look for 20 mG or higher. Recheck qualifying readings before marking EMF as Real; they may be diminishing.",
         "priceReference": "$34.99",
         "audioNote": "Visual detection only; this model has no audible EMF feedback."
     },
@@ -44,8 +44,8 @@
         "image": "./assets/equipment/kii-emf.png",
         "purpose": "Locate electromagnetic readings with visual and audible feedback.",
         "operation": "Power on the KII and approach objects recently touched, switched on or moved by the ghost.",
-        "results": "Read the displayed mG value and listen for its feedback. Use the EMF evidence guide to interpret the reading.",
-        "limits": "Nearby FLX-POD activity can cause false EMF; a reading above 20 mG despite the powered pod is reported as genuine evidence.",
+        "results": "Read the displayed mG value and listen for its feedback. For Identify, look for 20 mG or higher; recheck qualifying readings before marking EMF as Real.",
+        "limits": "Nearby FLX-POD activity can cause misleading EMF readings; this interference is separate from diminishing evidence. A reading above 20 mG despite the powered pod is reported as genuine EMF evidence.",
         "priceReference": "$69.99",
         "audioNote": "Recreated EMF tones for comparison."
     },
@@ -88,7 +88,7 @@
         "limits": "The maximum printed scale is not the evidence threshold; do not count a reading merely because the instrument makes a sound.",
         "links": [],
         "image": "./assets/equipment/analog-geiger.png",
-        "results": "Read the CPM scale (0–2,000); use the Radiation evidence guide to interpret the reading.",
+        "results": "Read the CPM scale (0–2,000). For Identify, look for above 1,000 CPM; lower readings alone do not confirm Radiation. Recheck qualifying readings for diminishing evidence.",
         "priceReference": "$49.99"
     },
     {
@@ -108,7 +108,7 @@
         "limits": "The exact detection range is unknown. A sound alone does not confirm Radiation evidence.",
         "links": [],
         "image": "./assets/equipment/digital-geiger.png",
-        "results": "Compare the CPM value with the Radiation evidence guide.",
+        "results": "For Identify, look for above 1,000 CPM. A lower reading does not guarantee that Radiation will qualify later. Recheck qualifying readings for diminishing evidence.",
         "priceReference": "$79.99"
     },
     {
@@ -190,7 +190,7 @@
         "limits": "An unused book does not prove Writing is absent. Record the result before resetting it.",
         "links": [],
         "image": "./assets/equipment/blank-book.png",
-        "results": "Scribbles, drawings or messages can be Writing evidence; check the Writing guide for interpretation.",
+        "results": "Hostile or threatening messages qualify as Identify Writing; scribbles and symbols are lower-strength forms used in Cleanse or diminishing observations. Check the Writing guide.",
         "priceReference": "$49.99",
         "audioNote": "No audio available."
     },
@@ -211,7 +211,7 @@
         "limits": "Carrying it prevents access to the phone and inventory. Four sheets do not guarantee four interactions.",
         "links": [],
         "image": "./assets/equipment/easel.png",
-        "results": "Look for drawings, marks or messages on its four sheets.",
+        "results": "Look for drawings, marks or messages on its four sheets. Hostile or threatening messages qualify as Identify Writing; lower-strength forms are not full-strength Identify evidence.",
         "priceReference": "$149.99",
         "audioNote": "No audio available."
     },
@@ -395,7 +395,7 @@
         ],
         "purpose": "Disorient an approaching ghost to gain time during a hunt.",
         "operation": "Hold the sprayer, face the ghost at close enough range and right-click.",
-        "limits": "Both charges spent means the item is consumed. Disorientation and prevention of later hunts are distinct mechanics; effectiveness varies by ghost.",
+        "limits": "Both charges spent means the item is consumed. A successful spray disorients most ghosts for 3 or 5 seconds, Hupia for 0 seconds, and Puca for a variable duration. Demon/Wisp prevent another hunt for 120 seconds; Tariaksuq for 90 seconds. Wraith slows for the rest of the hunt; Ataphoi gains LOS speed in later hunts. These effects are separate from ordinary cooldown.",
         "links": [
             "mechanics"
         ],

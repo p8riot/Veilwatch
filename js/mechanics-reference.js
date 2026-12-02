@@ -259,145 +259,145 @@
         "id": "hunt-banshee",
         "name": "Banshee hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Normal (60 seconds)",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 60 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt."
     },
     {
         "id": "hunt-bhoot",
         "name": "Bhoot hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Long (90 seconds)",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 90 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt."
     },
     {
         "id": "hunt-demon",
         "name": "Demon hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Shorter (40 seconds) or longer (2min) if sprayed",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 40 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt. Holy Water prevents another hunt for 120 seconds after the last spray; this is separate from the ordinary cooldown."
     },
     {
         "id": "hunt-doppelganger",
         "name": "Doppelganger hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Normal (60 seconds)",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 60 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt."
     },
     {
         "id": "hunt-iblis",
         "name": "Iblis hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Normal (60 seconds)",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 60 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt."
     },
     {
         "id": "hunt-phantom",
         "name": "Phantom hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Normal (60 seconds)",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 60 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt."
     },
     {
         "id": "hunt-poltergeist",
         "name": "Poltergeist hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Normal (60 seconds)",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 60 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt."
     },
     {
         "id": "hunt-revenant",
         "name": "Revenant hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Normal (60 seconds)",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 60 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt."
     },
     {
         "id": "hunt-shura",
         "name": "Shura hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Short (40 seconds)",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 40 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt."
     },
     {
         "id": "hunt-skia",
         "name": "Skia hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "High (90 seconds)",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 90 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt."
     },
     {
         "id": "hunt-strigoi",
         "name": "Strigoi hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Normal (60 seconds)",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 60 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt."
     },
     {
         "id": "hunt-tantalus",
         "name": "Tantalus hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Normal (60 seconds)",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 60 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt."
     },
     {
         "id": "hunt-tariaksuq",
         "name": "Tariaksuq hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Normal (60 seconds) if not sprayed, or longer (90 seconds) if sprayed",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 60 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt. Holy Water prevents another hunt for 90 seconds after the last spray; this is separate from the ordinary cooldown."
     },
     {
         "id": "hunt-the-echo",
         "name": "The Echo hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Normal (60 seconds)",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 60 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt."
     },
     {
         "id": "hunt-the-forgotten",
         "name": "The Forgotten hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Normal (60 seconds)",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 60 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt."
     },
     {
         "id": "hunt-wewe-gombel",
         "name": "Wewe Gombel hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Short (40 seconds)",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 40 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt."
     },
     {
         "id": "hunt-wisp",
         "name": "Wisp hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Normal (60 seconds) or longer (2 minutes) if sprayed",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 60 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt. Holy Water prevents another hunt for 120 seconds after the last spray; this is separate from the ordinary cooldown."
     },
     {
         "id": "hunt-wraith",
         "name": "Wraith hunt cooldown",
         "group": "Hunt cooldown notes",
-        "basis": "Older player research",
-        "summary": "Normal (60 seconds)",
-        "detail": "Historical player observation, not a current measured rule. A post-spray prevention timer is separate from ordinary cooldown; do not add timers together or infer precedence."
+        "basis": "Current gameplay reference",
+        "summary": "Ordinary cooldown: 60 seconds",
+        "detail": "Ordinary cooldown is separate from hunt eligibility and Holy Water disorientation. Timer expiry does not guarantee a hunt."
     },
     {
         "id": "modifier-startingheartrate",
@@ -473,7 +473,7 @@
     },
     {
         "id": "modifier-falseevidencequantity",
-        "name": "False Evidence Quantity",
+        "name": "Diminishing Evidence Quantity",
         "group": "Custom difficulty options",
         "basis": "Recovered native option labels",
         "summary": "0 / 1 / 2",

@@ -3126,16 +3126,18 @@ These rules intentionally appear later so they can override base rules.
                                 <span class="behavior-point"><strong>Favorite room:</strong> ghosts have a favorite room, but evidence can appear elsewhere inside the location. The Infrasound Receiver must be in the favorite room to capture Audio evidence.</span>
                                 <span class="behavior-point"><strong>Cross:</strong> must be in the ghost's favorite room for it to interact with it.</span>
                                 <span class="behavior-point"><strong>Desecration:</strong> desecrating the Cross can upset the ghost.</span>
-                                <span class="behavior-point"><strong>Hunt heart-rate threshold:</strong> most ghosts can normally hunt at a 100 BPM average team heart rate. Demon, Hupia, and Wiederganger can hunt as early as 77 BPM. The threshold uses the average BPM of players inside the location.</span>
-                                <span class="behavior-point"><strong>Holy Water hunt blocks:</strong> special ghosts may temporarily replace their normal hunt cooldown after being sprayed. Demon and Wisp are blocked for 2 minutes; Tariaksuq is blocked for 90 seconds. Puca can imitate the Holy Water Effectiveness of the ghost it is copying during a hunt, so Holy Water Effectiveness alone does not rule Puca out. Check the ghost's Unique Behaviors for special Holy Water or cooldown rules.</span>
-                                <span class="behavior-point"><strong>Real vs Diminishing Evidence:</strong> real evidence reappears several times at full strength. Diminishing evidence may first appear at full strength a couple of times, then appears weaker over time. Freezing can never be Diminishing.</span>
-                                <span class="behavior-point"><strong>Diminishing filtering:</strong> on limited-evidence runs, a Diminishing evidence type can also be one of the ghost's assigned evidence types, so it does not rule that ghost out. When the run has all 3 Real Evidence, extra Diminishing evidence can be treated as outside the ghost's three assigned evidence types.</span>
-                                <span class="behavior-point"><strong>Marid evidence exception:</strong> Marid can add exactly 1 behavior-generated Diminishing evidence beyond the configured Diminishing limit. It can overlap one of Marid's assigned evidence types, cannot be Freezing, and can occur on 0 Real Evidence runs.</span>
-                                <span class="behavior-point"><strong>Forced Evidence:</strong> forced evidence applies whenever the run has Real Evidence, regardless of the configured Diminishing Evidence count. It does not apply on 0 Real Evidence runs.</span>
+                                <span class="behavior-point"><strong>Hunt heart-rate threshold:</strong> Most ghosts become eligible for ordinary hunts at about 100 BPM average heart rate; Demon, Hupia and Wiederganger at 77 BPM. Use the average of investigators inside the location. Eligibility does not guarantee an immediate hunt; ordinary cooldowns and special prevention still apply.</span>
+                                <span class="behavior-point"><strong>Holy Water and hunt timing:</strong> Disorientation during a hunt is separate from prevention of a later hunt. Low = 3 s, High = 5 s, Hupia = 0 s; Puca varies by imitation. Demon and Wisp have 120 s prevention after the last spray; Tariaksuq has 90 s. Expiry does not guarantee a hunt. Ordinary cooldowns remain 40, 60 or 90 s. Wraith slows for the rest of the current hunt; Ataphoi gains LOS speed in later hunts.</span>
+                                <span class="behavior-point"><strong>Real vs Diminishing Evidence:</strong> Real evidence is enabled from the ghost’s three assigned types and repeatedly appears at full strength. Diminishing evidence can initially look identical, then weakens and may stop appearing. One full-strength observation is not proof of real evidence. Use each instrument’s strength bands; there is no confirmed universal degradation timer. Freezing cannot be diminishing, but all six other types can.</span>
+                                <span class="behavior-point"><strong>Diminishing filtering:</strong> With 0–2 real evidence slots, a diminishing type can overlap the ghost’s assigned evidence and does not automatically rule it out. With 3 real slots, ordinary diminishing types are outside the ghost’s assigned pool; only Marid’s extra type may overlap. At 0–2 real slots, Marid follows the ordinary overlap rule as well. Diminishing evidence does not copy unique ghost abilities.</span>
+                                <span class="behavior-point"><strong>Marid evidence exception:</strong> Marid adds one distinct diminishing type beyond the configured allowance: 0 → 1, 1 → 2, or 2 → 3, at any real evidence setting. Its extra type can overlap its assigned pool, but cannot be Freezing. At 0–2 real slots, ordinary diminishing types may also overlap its pool. At 3 real slots, only the extra type may overlap. More distinct confirmed diminishing types than the contract allows identifies Marid if the observations and settings are correct. Repeated observations of the same type count once.</span>
+                                <span class="behavior-point"><strong>Forced Evidence:</strong> Forced evidence occupies one real evidence slot, not an extra slot. It is guaranteed whenever at least one real slot is enabled, regardless of the diminishing count. When real slots are filled, the forced type must be among them; before then it may still appear. No ordinary forced type is guaranteed at zero real evidence.</span>
                                 <span class="behavior-point"><strong>0-evidence behavior tells:</strong> Bhoot can still cause its pre-hunt freezing-temperature behavior and Sluagh can still show Ghost Orbs on 0 Real Evidence runs. Treat those as special ghost behaviors rather than ordinary Real Evidence.</span>
                                 <span class="behavior-point"><strong>Ghost Orbs:</strong> normally require infrared vision to see, but an orb can also be photographed using the cellphone camera flash. Sluagh can produce Orbs on 0 Real Evidence runs and has a 33% chance to show a cluster of 4 when displaying them.</span>
-                                <span class="behavior-point"><strong>Puca:</strong> imitates the full hunt behavior of another ghost, never passive behaviors. This includes Base Speed, LOS Speed, and Holy Water Effectiveness. Hunt LOS Range and Hunt Cooldown stay locked to Puca's own values. Forced-hunt behavior and Wiederganger's nearby anxiety-rate effect are not copied, and Puca cannot imitate the same ghost type back-to-back.</span>
+                                <span class="behavior-point"><strong>Puca:</strong> Puca imitates applicable hunt behaviors, including base speed, LOS speed and Holy Water disorientation. It keeps its own evidence, LOS range, ordinary cooldown, hunt eligibility and passive interactions. It cannot copy forced hunts or Wiederganger's nearby anxiety-rate effect, or repeat the same imitation in consecutive hunts.</span>
                                 <span class="behavior-point"><strong>Candles:</strong> Can Light is a specific identifying behavior for Marid, Sluagh, Strigoi, and Wisp. Ghosts without that listed ability are treated as Cannot Light. Extinguishing remains an independent capability with its confirmed exception list.</span>
+                                <span class="behavior-point"><strong>Interaction permissions:</strong> A ghost may be able to perform an action without doing it during your investigation. Confirm the ghost caused an interaction before ruling out candidates; automatic hunt effects and overloads do not count as direct interactions.</span>
+                                <span class="behavior-point"><strong>Movement:</strong> Base speed is ordinary hunt movement; LOS speed is active pursuit. Conditional speeds may change with light, distance, spray or special abilities. LOS range is a reference, not a guaranteed detection cutoff. Wisp light/dark speeds are estimates.</span>
                                 <span class="behavior-point"><strong>Main Breaker:</strong> Echo, Wewe Gombel, and Wisp cannot directly interact with it normally. Post-hunt breaker changes do not count. If too many lights overload the breaker, do not record that as ghost interaction.</span>
                                 <span class="behavior-point"><strong>Individual Breakers:</strong> these are the room-specific switches inside the breaker box. Wisp cannot interact with individual breakers. Echo and Wewe Gombel can only turn individual breakers off; every other ghost can turn individual breakers both on and off.</span>
                                 <span class="behavior-point"><strong>Radio interactions:</strong> TVs and alarm clocks do not count as Radio interactions. The Old Tape Recorder and Gramophone do count as Radio interactions.</span>
@@ -3239,6 +3241,7 @@ These rules intentionally appear later so they can override base rules.
                                 <button type="button" class="ref-mode-btn" onclick="window.veilwatchCheatSheet.openViewer(event)">Open full size</button>
                                 <span class="sheet-download-status" data-sheet-status role="status"></span>
                             </div>
+                            <p>Use this sheet for normal hunt categories and confirmed interactions. All 12 real/diminishing count combinations are supported. Conditional speeds, including Puca’s hunt mimic and Wisp’s estimated light/dark speeds, require context. Count distinct diminishing types for Marid.</p>
                             <div class="cheatsheet-image-link" aria-label="Veilwatch Cheat Sheet preview">
                                 <img class="cheatsheet-image" width="1024" height="1536" src="./Veilwatch_Field_Reference.png" alt="Veilwatch illustrated ghost identification cheat sheet, including evidence assignments, ghost behaviors, speeds and hunt timing." loading="lazy" decoding="async">
                             </div>
@@ -4034,7 +4037,7 @@ These rules intentionally appear later so they can override base rules.
                 cd_val: 1,
                 huntThresholdBpm: 77,
                 desc: [
-                    "Holy Water blocks the next hunt for 2 minutes after the last spray; after that hunt, the cooldown returns to normal unless sprayed again",
+                    "Holy Water prevents another hunt for 120 seconds after the last spray, separate from ordinary cooldown; expiry does not guarantee a hunt",
                     "Can leave hot temperatures on interacted objects",
                     "Can hunt as early as 77 BPM average heart rate for investigators inside the investigation area",
                     "Can randomly lock doors and does so at a much higher frequency, even when door locks are disabled"
@@ -4165,10 +4168,10 @@ These rules intentionally appear later so they can override base rules.
                 cooldown: "Medium",
                 cd_val: 2,
                 desc: [
-                    "Provides 1 false Diminishing evidence by leaving diminished evidence levels behind",
-                    "The false evidence can be one of Marid's own assigned evidence types",
-                    "Cannot fake Freezing evidence",
-                    "Can provide its 1 false evidence even on 0 Real Evidence runs",
+                    "Produces one additional Diminishing Evidence type beyond the configured allowance",
+                    "Its additional diminishing type can be one of Marid's assigned evidence types",
+                    "Freezing Temperatures cannot be diminishing evidence",
+                    "The extra type applies at every real evidence setting, including zero",
                     "Can light candles"
                 ],
                 tags: ["can-light-candle", "lights-on", "lights-off", "radio-on", "radio-off"],
@@ -4279,7 +4282,7 @@ These rules intentionally appear later so they can override base rules.
                 cooldown: "Medium",
                 cd_val: 2,
                 desc: [
-                    "During hunts, can imitate another ghost's full hunt behavior, including Base Speed, LOS Speed, and Holy Water Effectiveness",
+                    "During ordinary hunts, imitates another ghost's applicable hunt behavior, including base speed, LOS speed and Holy Water disorientation, not its entire ghost profile",
                     "LOS Range and Hunt Cooldown stay locked to Puca's own values while mimicking",
                     "Does not copy forced-hunt behavior or Wiederganger's nearby anxiety-rate increase",
                     "Cannot imitate the same ghost type in consecutive hunts",
@@ -4460,7 +4463,7 @@ These rules intentionally appear later so they can override base rules.
                 cooldown: "Medium",
                 cd_val: 2,
                 desc: [
-                    "Holy Water blocks the next hunt for 90 seconds after the last spray; after that hunt, the cooldown returns to normal unless sprayed again",
+                    "Holy Water prevents another hunt for 90 seconds after the last spray, separate from ordinary cooldown; expiry does not guarantee a hunt",
                     "Faster in darkness; a lit lighter, headlamp, or flashlight pointed at it slows it to its regular LOS speed (phone flashlight does not count)",
                     "Turns off lights more frequently than other ghosts",
                     "Can blow out up to 10 candles at a time within proximity",
@@ -4548,7 +4551,7 @@ These rules intentionally appear later so they can override base rules.
                 cooldown: "Medium",
                 cd_val: 2,
                 desc: [
-                    "Holy Water blocks the next hunt for 2 minutes after the last spray; after that hunt, the cooldown returns to normal unless sprayed again",
+                    "Holy Water prevents another hunt for 120 seconds after the last spray, separate from ordinary cooldown; expiry does not guarantee a hunt",
                     "Faster while in the light; turn off nearby light sources so it returns to its regular LOS speed (phone flashlight can stay on)",
                     "Turns lights on significantly more than other ghosts",
                     "Cannot interact with the main breaker or individual breakers",
@@ -4775,14 +4778,15 @@ These rules intentionally appear later so they can override base rules.
                 const entries = profile?.conditions || [{cmps:profile?.cmps ?? fallback}];
                 for (const entry of entries) {
                     if (!Number.isFinite(entry.cmps)) continue;
-                    const label = `${mode==='base'?'Base':'LOS'} ${entry.label ? entry.label+' ' : ''}${cmpsToMps(entry.cmps)}`;
+                    const label = `${ghost.huntBehaviorMimic ? 'Practice sample' : mode==='base'?'Base':'LOS'} ${entry.label ? entry.label+' ' : ''}${cmpsToMps(entry.cmps)}`;
                     buttons.push(`<button type="button" class="foot-shortcut" data-foot-speed="${entry.cmps}" data-foot-mode="${mode}" aria-label="Play ${escapeHTML(label)} practice footsteps">▶ ${escapeHTML(label)}</button>`);
                 }
             }
-            return buttons.length ? `<div class="foot-candidate-actions">${buttons.join('')}</div>` : '';
+            return buttons.length ? `<div class="foot-candidate-actions">${buttons.join('')}</div>${ghost.huntBehaviorMimic ? '<small>Practice samples only; Puca has no fixed hunt speed.</small>' : ''}` : '';
         }
 
         function getBaseSpeedDisplay(ghost) {
+            if (ghost.huntBehaviorMimic) return "Dynamic (hunt mimic)";
             const entry = SPEED_CONFIG.base[ghost.speed];
             const label = starredLabel(ghost, 'speed', ghost.speed);
             if (ghost.speedProfile && ghost.speedProfile.base) return `${label} (${formatSpeedProfile(ghost.speedProfile.base)})`;
@@ -4790,6 +4794,7 @@ These rules intentionally appear later so they can override base rules.
         }
 
         function getLosSpeedDisplay(ghost) {
+            if (ghost.huntBehaviorMimic) return "Dynamic (hunt mimic)";
             const entry = SPEED_CONFIG.los[ghost.losspeed];
             const label = starredLabel(ghost, 'losspeed', ghost.losspeed);
             const profile = ghost.speedProfile?.los;
@@ -4838,6 +4843,7 @@ These rules intentionally appear later so they can override base rules.
         }
 
         function getHolyDisplay(ghost) {
+            if (ghost.huntBehaviorMimic) return "Dynamic (hunt mimic)";
             const seconds = SPEED_CONFIG.holySeconds[ghost.hw];
             const label = starredLabel(ghost, 'hw', ghost.hw);
             return Number.isFinite(seconds) ? `${label} (${seconds}s)` : label;
@@ -5215,7 +5221,10 @@ These rules intentionally appear later so they can override base rules.
             let effectiveExcludedEvidence = context.excludedEvidence;
             if (extraDiminishingAllowance > 0) {
                 const overlappingDiminishing = [...context.fakeEvidence].filter(ev => ghost.ev.includes(ev));
-                if (overlappingDiminishing.length > extraDiminishingAllowance) return false;
+                // Only full-real contracts restrict assigned-pool overlap to the extra type.
+                // At 0–2 real slots Marid also follows the ordinary diminishing overlap rule.
+                if (context.realLimit === GAME_RULES.maxRealEvidence &&
+                    overlappingDiminishing.length > extraDiminishingAllowance) return false;
                 effectiveExcludedEvidence = new Set(
                     [...context.excludedEvidence].filter(ev => !context.fakeEvidence.has(ev))
                 );
@@ -5660,7 +5669,7 @@ These rules intentionally appear later so they can override base rules.
                 const missingEvidence = maridException.missingEvidence.map(evidenceLabel).join(' • ');
                 const relief = currentFilterMatches.length === 0 ? getContradictionReliefSuggestions() : [];
                 conflict.innerHTML = `<strong>Marid exception possible.</strong>` +
-                    `<div class="marid-exception-line">Marid can add 1 behavior-generated Diminishing Evidence on top of the configured setup, including on 0 Real Evidence runs. One selected non-Freezing Real observation may actually be that Diminishing evidence.</div>` +
+                    `<div class="marid-exception-line">Marid adds one distinct diminishing type beyond the configured allowance, including at zero real evidence. One selected non-Freezing Real observation may actually be that Diminishing evidence.</div>` +
                     `<div class="marid-exception-line"><span class="marid-exception-label">Possible Diminishing Evidence:</span> ${escapeHTML(possibleDiminishing)}</div>` +
                     `<div class="marid-exception-line"><span class="marid-exception-label">Marid Evidence Found:</span> ${escapeHTML(foundEvidence)}</div>` +
                     (missingEvidence
@@ -5704,8 +5713,8 @@ These rules intentionally appear later so they can override base rules.
             "Lights ON only (never off / frequent).": "Turns lights on frequently and never turns them off.",
             "Chance for unique Spirit Box responses. (See Reference Resources below)": "Chance for unique Spirit Box responses (see Reference Resources).",
             "Shapeshifts during hunt. (See Reference Resources below)": "Shapeshifts during hunts (see Reference Resources).",
-            "Holy Water changes hunt cooldown to 2 minutes after being sprayed (forced hunt after time lapses).": "Holy Water changes the hunt cooldown to 2 minutes; a forced hunt occurs when the timer expires.",
-            "Holy Water changes hunt cooldown to 90 seconds after being sprayed (forced hunt after time lapses).": "Holy Water changes the hunt cooldown to 90 seconds; a forced hunt occurs when the timer expires."
+            "Holy Water changes hunt cooldown to 2 minutes after being sprayed (forced hunt after time lapses).": "Holy Water prevents another hunt for 120 seconds after the last spray; expiry does not guarantee a hunt.",
+            "Holy Water changes hunt cooldown to 90 seconds after being sprayed (forced hunt after time lapses).": "Holy Water prevents another hunt for 90 seconds after the last spray; expiry does not guarantee a hunt."
         });
 
         function normalizeBehaviorText(text) {
@@ -5854,7 +5863,11 @@ These rules intentionally appear later so they can override base rules.
                     `Diminishing evidence count: ${context.fakeEvidence.size} / ${context.falseLimit + allowance} allowed${allowance ? ' (including Marid’s extra allowance)' : ''}.`);
                 if (allowance) {
                     const overlap = [...context.fakeEvidence].filter(ev => ghost.ev.includes(ev));
-                    add(overlap.length <= allowance, `Assigned evidence marked diminishing: ${overlap.length} / ${allowance} overlapping observation allowed for Marid.`);
+                    if (context.realLimit === GAME_RULES.maxRealEvidence) {
+                        add(overlap.length <= allowance, `Assigned evidence marked diminishing: ${overlap.length} / ${allowance} special overlap allowed at 3 real slots.`);
+                    } else if (overlap.length) {
+                        note(`${overlap.length} assigned evidence type${overlap.length === 1 ? '' : 's'} marked diminishing. At 0–2 real slots, ordinary diminishing types may overlap Marid’s assigned pool too; the total diminishing count still applies.`);
+                    }
                 }
                 for (const ev of context.fakeEvidence) {
                     if (allowance || !context.excludedEvidence.has(ev)) {
@@ -5962,8 +5975,8 @@ These rules intentionally appear later so they can override base rules.
             html += `<div class="detail-section"><div class="detail-title">In-Game Description</div><div>${escapeHTML(ghost.lore)}</div></div>`;
             html += `<div class="detail-section"><div class="detail-title">Evidence</div><div>${ghost.ev.map(ev => `<span class="evidence-tag" style="display:inline-block;margin:2px;">${escapeHTML(evidenceLabel(ev))}</span>`).join('')}${ghost.forced ? `<div style="margin-top:5px;color:var(--accent);font-weight:700;">Forced Evidence: ${escapeHTML(evidenceLabel(ghost.forced))}</div>` : ''}</div></div>`;
             html += `<div class="detail-section"><div class="detail-title">Gameplay Behaviors</div>${getDisplayBehaviors(ghost).map(d => `<div class="behavior-point">${escapeHTML(d)}</div>`).join('')}</div>`;
-            if (ghost.specialDiminishing) html += `<div class="detail-section"><div class="detail-title">Diminishing Evidence Rule</div><div>Marid can add exactly 1 behavior-generated Diminishing Evidence beyond the configured Diminishing limit, including on 0 Real Evidence runs. That one false evidence can overlap Marid's assigned evidence, but it cannot be Freezing.</div></div>`;
-            if (ghost.huntBehaviorMimic) html += `<div class="detail-section"><div class="detail-title">Hunt Mimic Rule</div><div>Puca imitates the full hunt behavior of another ghost, never passive behaviors. Base Speed, LOS Speed, and Holy Water Effectiveness can match the imitated ghost, so those observations do not rule Puca out by themselves. LOS Range and Hunt Cooldown remain locked to Puca's own values. Forced-hunt behavior and Wiederganger's nearby anxiety-rate effect are not copied, and Puca cannot imitate the same ghost type in consecutive hunts. Passive behaviors, including candle interactions, still identify normally.</div></div>`;
+            if (ghost.specialDiminishing) html += `<div class="detail-section"><div class="detail-title">Diminishing Evidence Rule</div><div>Marid adds one distinct diminishing type beyond the configured allowance (0 → 1, 1 → 2, 2 → 3), including at zero real evidence. Its extra type may overlap its assigned evidence but cannot be Freezing. At 0–2 real slots, ordinary diminishing types may also overlap; at 3 real slots, only its extra type may overlap. Count distinct types, not repeated observations.</div></div>`;
+            if (ghost.huntBehaviorMimic) html += `<div class="detail-section"><div class="detail-title">Hunt Mimic Rule</div><div>Puca imitates applicable hunt behaviors, not the entire ghost profile or passive behaviors. Base Speed, LOS Speed, and Holy Water Effectiveness can match the imitated ghost, so those observations do not rule Puca out by themselves. LOS Range and Hunt Cooldown remain locked to Puca's own values. Forced-hunt behavior and Wiederganger's nearby anxiety-rate effect are not copied, and Puca cannot imitate the same ghost type in consecutive hunts. Passive behaviors, including candle interactions, still identify normally.</div></div>`;
             html += `<div class="detail-section"><div class="detail-title">General Behaviors</div>
                 <div class="stat-item"><span>Base Speed</span><span class="stat-val" style="color:${getStatColor('speed', ghost)}">${getBaseSpeedDisplay(ghost)}</span></div>
                 <div class="stat-item ${hasConditionalLosProfile(ghost) ? 'conditional-speed-stat' : ''}"><span>Line of Sight Speed</span>${getLosSpeedStatValueHTML(ghost)}</div>
@@ -6340,7 +6353,7 @@ These rules intentionally appear later so they can override base rules.
 
         function setEvidenceVoice(evType, state) {
             if (realLimit === 0 && state === 1) {
-                showVoiceStatus('0 Real Evidence run: normal evidence cannot be marked Real. Marid can still be Diminishing; Bhoot freezing and Sluagh orbs are special behavior tells.');
+                showVoiceStatus('Zero real evidence: mark confirmed diminishing types according to the contract. Bhoot freezing and Sluagh orbs are special behavior tells, not ordinary real slots.');
                 return;
             }
             if (state === 2 && EVIDENCE_CONFIG[evType] && EVIDENCE_CONFIG[evType].allowFake === false) state = 3;
@@ -6841,16 +6854,12 @@ These rules intentionally appear later so they can override base rules.
             const nextLimit = (realLimit + 1) % (GAME_RULES.maxRealEvidence + 1);
             recordInvestigationAction(`Real Evidence Limit: ${nextLimit}`);
             realLimit = nextLimit;
-            if (realLimit === 0) {
-                falseLimit = 0;
-                Object.keys(evidenceStates).forEach(ev => { evidenceStates[ev] = 0; });
-            }
+            // The two contract counts are independent. updateLimitDisplays clears only Real marks at zero.
             updateLimitDisplays();
             filterGhosts();
         }
 
         function cycleFalseLimit() {
-            if (realLimit === 0) return;
             const nextLimit = (falseLimit + 1) % (GAME_RULES.maxFalseEvidence + 1);
             recordInvestigationAction(`Diminishing Evidence Limit: ${nextLimit}`);
             falseLimit = nextLimit;
@@ -6871,10 +6880,10 @@ These rules intentionally appear later so they can override base rules.
 
             const evBtns = document.querySelectorAll('.ev-btn');
 
+            // Diminishing count is independently configurable, including on zero-real contracts.
+            falseBtn.classList.remove('disabled');
+            falseBtn.disabled = false;
             if (realLimit === 0) {
-                // Normal Real Evidence is disabled on a 0 Real Evidence run. Marid can still leave one Diminishing evidence; Bhoot/Sluagh zero-evidence tells are documented as special behaviors.
-                falseBtn.classList.add('disabled');
-                falseBtn.disabled = true;
                 evBtns.forEach(btn => {
                     btn.classList.remove('disabled');
                     btn.disabled = false;
@@ -6886,8 +6895,6 @@ These rules intentionally appear later so they can override base rules.
                     btn.setAttribute('aria-label', `${evidenceLabel(ev)} evidence: ${stateLabel}`);
                 });
             } else {
-                falseBtn.classList.remove('disabled');
-                falseBtn.disabled = false;
                 evBtns.forEach(btn => { btn.classList.remove('disabled'); btn.disabled = false; });
             }
         }
@@ -6911,7 +6918,7 @@ These rules intentionally appear later so they can override base rules.
             let nextState;
 
             if (realLimit === 0) {
-                // A 0 Real Evidence run has no normal Real state. Marid can still produce one Diminishing evidence; Bhoot/Sluagh special tells are tracked as behavior knowledge, not normal Real Evidence.
+                // Zero real slots disable the Real state only. Diminishing remains available according to the configured allowance, plus Marid’s extra type.
                 if (EVIDENCE_CONFIG[type] && EVIDENCE_CONFIG[type].allowFake === false) {
                     nextState = currentState === 0 ? 3 : 0;
                 } else {

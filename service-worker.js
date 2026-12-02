@@ -1,6 +1,6 @@
 "use strict";
 
-const RELEASE = "1.27.6";
+const RELEASE = "1.27.9";
 const APP_SHELL = [
     "./trackers/affixer-matrix/evidence-art/uv-native-t-bloody-handprint-01-bc.png",
     "./trackers/affixer-matrix/evidence-art/uv-native-t-bloody-handprint-03-bc.png",
@@ -356,7 +356,6 @@ const APP_SHELL = [
     "./trackers/paranormal-tracker/footsteps.js",
     "./trackers/paranormal-tracker/manifest.webmanifest",
     "./trackers/paranormal-tracker/service-worker.js",
-    "./trackers/paranormal-tracker/TOS_Cheat_Sheet_QB.png",
     "./trackers/paranormal-tracker/Veilwatch_Field_Reference.png",
     "./trackers/paranormal-tracker/cheat-sheet-viewer.html",
     "./trackers/paranormal-tracker/cheat-sheet-actions.js",

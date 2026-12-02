@@ -16,6 +16,22 @@ Veilwatch is an unofficial companion for **The Other Side**, designed to help yo
 
 Open the website in a browser and choose a tool from the home screen. No Veilwatch account is required. On compatible browsers, use the browser's install option to add the app to your device. Settings and notes are stored locally; export a backup in Settings before switching devices or clearing browser data.
 
+## What's new in v1.27.9
+
+- Clarified Identify evidence thresholds and how to distinguish qualifying readings from diminishing evidence.
+- Removed the unused older Cheat Sheet from the application and offline cache lists. The current illustrated Cheat Sheet remains unchanged.
+
+## What's new in v1.27.8
+
+- Corrected Marid’s diminishing evidence filtering and matching explanations for contracts with fewer than three real evidence slots.
+- Preserved Marid’s one extra distinct diminishing type and the full-real overlap restriction.
+
+## What's new in v1.27.7
+
+- Corrected independent real and diminishing evidence counts, including zero-real contracts.
+- Clarified evidence, ghost behaviors, hunt timing and equipment guidance.
+- Simplified Settings > About.
+
 ## What's new in v1.27.6
 
 - Expanded Affixer Matrix Audio Reference to all bundled ghost responses while preserving ordinary evidence levels.

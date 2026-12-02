@@ -1,16 +1,16 @@
 window.tosKnowledge = {
     "metadata": {
         "schemaVersion": 1,
-        "generatedFor": "Veilwatch 0.5.1",
+        "generatedFor": "Veilwatch 1.27.9",
         "paranormalTracker": {
             "version": "2.3.1",
             "entry": "trackers/paranormal-tracker/Index.html",
-            "sha256": "83a7cc684dc1df34e72a87d02c964bdd698ffa7e3e846b6f91d479526b84f2f9"
+            "sha256": "f041985310dde40c8fbb0f5e46ec0ffc188e7ba76802ae0ea57091710a250361"
         },
         "affixerMatrix": {
             "version": "1.4.1",
             "entry": "trackers/affixer-matrix/cleanse.html",
-            "sha256": "fefaeff7afb5b1d0767acc7e39754424b6f522ae723d480442ba9e5b1038b4af"
+            "sha256": "9eb8ffe4ea119371806ebcf5bca9541721bd28c293a41e7f743cb229243148d4"
         },
         "ghostCount": 25
     },
@@ -184,7 +184,7 @@ window.tosKnowledge = {
             "cd_val": 1,
             "huntThresholdBpm": 77,
             "desc": [
-                "Holy Water blocks the next hunt for 2 minutes after the last spray; after that hunt, the cooldown returns to normal unless sprayed again",
+                "Holy Water prevents another hunt for 120 seconds after the last spray, separate from ordinary cooldown; expiry does not guarantee a hunt",
                 "Can leave hot temperatures on interacted objects",
                 "Can hunt as early as 77 BPM average heart rate for investigators inside the investigation area",
                 "Can randomly lock doors and does so at a much higher frequency, even when door locks are disabled"
@@ -470,10 +470,10 @@ window.tosKnowledge = {
             "cooldown": "Medium",
             "cd_val": 2,
             "desc": [
-                "Provides 1 false Diminishing evidence by leaving diminished evidence levels behind",
-                "The false evidence can be one of Marid's own assigned evidence types",
-                "Cannot fake Freezing evidence",
-                "Can provide its 1 false evidence even on 0 Real Evidence runs",
+                "Produces one additional Diminishing Evidence type beyond the configured allowance",
+                "Its additional diminishing type can be one of Marid's assigned evidence types",
+                "Freezing Temperatures cannot be diminishing evidence",
+                "The extra type applies at every real evidence setting, including zero",
                 "Can light candles"
             ],
             "tags": [
@@ -684,7 +684,7 @@ window.tosKnowledge = {
             "cooldown": "Medium",
             "cd_val": 2,
             "desc": [
-                "During hunts, can imitate another ghost's full hunt behavior, including Base Speed, LOS Speed, and Holy Water Effectiveness",
+                "During ordinary hunts, imitates another ghost's applicable hunt behavior, including base speed, LOS speed and Holy Water disorientation, not its entire ghost profile",
                 "LOS Range and Hunt Cooldown stay locked to Puca's own values while mimicking",
                 "Does not copy forced-hunt behavior or Wiederganger's nearby anxiety-rate increase",
                 "Cannot imitate the same ghost type in consecutive hunts",
@@ -1037,7 +1037,7 @@ window.tosKnowledge = {
             "cooldown": "Medium",
             "cd_val": 2,
             "desc": [
-                "Holy Water blocks the next hunt for 90 seconds after the last spray; after that hunt, the cooldown returns to normal unless sprayed again",
+                "Holy Water prevents another hunt for 90 seconds after the last spray, separate from ordinary cooldown; expiry does not guarantee a hunt",
                 "Faster in darkness; a lit lighter, headlamp, or flashlight pointed at it slows it to its regular LOS speed (phone flashlight does not count)",
                 "Turns off lights more frequently than other ghosts",
                 "Can blow out up to 10 candles at a time within proximity",
@@ -1202,7 +1202,7 @@ window.tosKnowledge = {
             "cooldown": "Medium",
             "cd_val": 2,
             "desc": [
-                "Holy Water blocks the next hunt for 2 minutes after the last spray; after that hunt, the cooldown returns to normal unless sprayed again",
+                "Holy Water prevents another hunt for 120 seconds after the last spray, separate from ordinary cooldown; expiry does not guarantee a hunt",
                 "Faster while in the light; turn off nearby light sources so it returns to its regular LOS speed (phone flashlight can stay on)",
                 "Turns lights on significantly more than other ghosts",
                 "Cannot interact with the main breaker or individual breakers",
@@ -1757,32 +1757,32 @@ window.tosKnowledge = {
         {
             "id": "hunt-heart-rate-threshold",
             "title": "Hunt heart-rate threshold",
-            "text": "most ghosts can normally hunt at a 100 BPM average team heart rate. Demon, Hupia, and Wiederganger can hunt as early as 77 BPM. The threshold uses the average BPM of players inside the location."
+            "text": "Most ghosts become eligible for ordinary hunts at about 100 BPM average heart rate; Demon, Hupia and Wiederganger at 77 BPM. Use the average of investigators inside the location. Eligibility does not guarantee an immediate hunt; ordinary cooldowns and special prevention still apply."
         },
         {
             "id": "holy-water-hunt-blocks",
-            "title": "Holy Water hunt blocks",
-            "text": "special ghosts may temporarily replace their normal hunt cooldown after being sprayed. Demon and Wisp are blocked for 2 minutes; Tariaksuq is blocked for 90 seconds. Puca can imitate the Holy Water Effectiveness of the ghost it is copying during a hunt, so Holy Water Effectiveness alone does not rule Puca out. Check the ghost's Unique Behaviors for special Holy Water or cooldown rules."
+            "title": "Holy Water and hunt timing",
+            "text": "Disorientation during a hunt is separate from prevention of a later hunt. Low = 3 s, High = 5 s, Hupia = 0 s; Puca varies by imitation. Demon and Wisp have 120 s prevention after the last spray; Tariaksuq has 90 s. Expiry does not guarantee a hunt. Ordinary cooldowns remain 40, 60 or 90 s. Wraith slows for the rest of the current hunt; Ataphoi gains LOS speed in later hunts."
         },
         {
             "id": "real-vs-diminishing-evidence",
             "title": "Real vs Diminishing Evidence",
-            "text": "real evidence reappears several times at full strength. Diminishing evidence may first appear at full strength a couple of times, then appears weaker over time. Freezing can never be Diminishing."
+            "text": "Real evidence is enabled from the ghost’s three assigned types and repeatedly appears at full strength. Diminishing evidence can initially look identical, then weakens and may stop appearing. One full-strength observation is not proof of real evidence. Use each instrument’s strength bands; there is no confirmed universal degradation timer. Freezing cannot be diminishing, but all six other types can."
         },
         {
             "id": "diminishing-filtering",
             "title": "Diminishing filtering",
-            "text": "on limited-evidence runs, a Diminishing evidence type can also be one of the ghost's assigned evidence types, so it does not rule that ghost out. When the run has all 3 Real Evidence, extra Diminishing evidence can be treated as outside the ghost's three assigned evidence types."
+            "text": "With 0–2 real evidence slots, a diminishing type can overlap the ghost’s assigned evidence and does not automatically rule it out. With 3 real slots, ordinary diminishing types are outside the ghost’s assigned pool; only Marid’s extra type may overlap. At 0–2 real slots, Marid follows the ordinary overlap rule as well. Diminishing evidence does not copy unique ghost abilities."
         },
         {
             "id": "marid-evidence-exception",
             "title": "Marid evidence exception",
-            "text": "Marid can add exactly 1 behavior-generated Diminishing evidence beyond the configured Diminishing limit. It can overlap one of Marid's assigned evidence types, cannot be Freezing, and can occur on 0 Real Evidence runs."
+            "text": "Marid adds one distinct diminishing type beyond the configured allowance: 0 → 1, 1 → 2, or 2 → 3, at any real evidence setting. Its extra type can overlap its assigned pool, but cannot be Freezing. At 0–2 real slots, ordinary diminishing types may also overlap its pool. At 3 real slots, only the extra type may overlap. More distinct confirmed diminishing types than the contract allows identifies Marid if the observations and settings are correct. Repeated observations of the same type count once."
         },
         {
             "id": "forced-evidence",
             "title": "Forced Evidence",
-            "text": "forced evidence applies whenever the run has Real Evidence, regardless of the configured Diminishing Evidence count. It does not apply on 0 Real Evidence runs."
+            "text": "Forced evidence occupies one real evidence slot, not an extra slot. It is guaranteed whenever at least one real slot is enabled, regardless of the diminishing count. When real slots are filled, the forced type must be among them; before then it may still appear. No ordinary forced type is guaranteed at zero real evidence."
         },
         {
             "id": "0-evidence-behavior-tells",
@@ -1797,12 +1797,22 @@ window.tosKnowledge = {
         {
             "id": "puca",
             "title": "Puca",
-            "text": "imitates the full hunt behavior of another ghost, never passive behaviors. This includes Base Speed, LOS Speed, and Holy Water Effectiveness. Hunt LOS Range and Hunt Cooldown stay locked to Puca's own values. Forced-hunt behavior and Wiederganger's nearby anxiety-rate effect are not copied, and Puca cannot imitate the same ghost type back-to-back."
+            "text": "Puca imitates applicable hunt behaviors, including base speed, LOS speed and Holy Water disorientation. It keeps its own evidence, LOS range, ordinary cooldown, hunt eligibility and passive interactions. It cannot copy forced hunts or Wiederganger's nearby anxiety-rate effect, or repeat the same imitation in consecutive hunts."
         },
         {
             "id": "candles",
             "title": "Candles",
             "text": "Can Light is a specific identifying behavior for Marid, Sluagh, Strigoi, and Wisp. Ghosts without that listed ability are treated as Cannot Light. Extinguishing remains an independent capability with its confirmed exception list."
+        },
+        {
+            "id": "interaction-permissions",
+            "title": "Interaction permissions",
+            "text": "A permitted action may never occur during an investigation. Confirm the ghost caused the action before ruling out candidates. Scripted hunt effects and overloads are not direct interactions."
+        },
+        {
+            "id": "conditional-movement",
+            "title": "Movement and line of sight",
+            "text": "Base speed is ordinary hunt movement; LOS speed is active pursuit. Light, distance, spray and special abilities can change movement. LOS range is a reference, not a guaranteed detection cutoff. Wisp light and dark speeds are estimates."
         },
         {
             "id": "main-breaker",

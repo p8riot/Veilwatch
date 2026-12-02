@@ -5,16 +5,16 @@
     const records = {
         EMF: {
             identify: "20 mG or higher",
-            note: "Lower EMF readings can be Cleanse characteristics without satisfying Identify. Passive EMF was removed as Identify evidence in the August 15, 2026 update."
+            note: "Lower EMF readings can be useful in Cleanse but do not meet the Identify threshold. A qualifying reading may still be diminishing; recheck its strength before marking it Real. Passive EMF was removed as Identify evidence in the August 15, 2026 update."
         },
         Thermal: {
             identify: "Below 0°C / 32°F",
-            note: "Identify requires below freezing, not merely a cold room. Cleanse also uses whole-degree Fahrenheit ranges. Exact boundaries may vary.",
+            note: "Identify requires a reading below freezing, not merely close to freezing. For example, 0.01°C is not yet Freezing evidence. Freezing cannot be diminishing. Cleanse also uses whole-degree Fahrenheit ranges. Exact boundaries may vary.",
             nativeRanges: Object.freeze(["33–40°F", "15–32°F", "8–14°F", "-5–7°F"])
         },
         Radiation: {
             identify: "Above 1,000 CPM",
-            note: "Lower CPM readings may be useful in Cleanse. A detector's display range is not an evidence threshold. Exact background readings and threshold boundaries may vary."
+            note: "Lower CPM readings may be useful in Cleanse but do not meet the Identify threshold. A reading of 500 CPM does not establish that the value will exceed 1,000 CPM. A qualifying reading may still be diminishing; recheck its strength before marking it Real. A detector's display range is not an evidence threshold. Exact background readings and threshold boundaries may vary."
         },
         UV: {
             identify: "Recognizable hand, foot or other imprints",

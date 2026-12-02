@@ -1,6 +1,6 @@
 "use strict";
 
-const RELEASE = "1.27.6";
+const RELEASE = "1.27.9";
 const APP_SHELL = [
     "./footstep-clips/carpet-variation-01.mp3",
     "./footstep-clips/carpet-variation-02.mp3",
@@ -47,7 +47,6 @@ const APP_SHELL = [
     './footstep-profile.js',
     './footsteps.js',
     './manifest.webmanifest',
-    './TOS_Cheat_Sheet_QB.png',
     './Veilwatch_Field_Reference.png',
     './cheat-sheet-viewer.html',
     './cheat-sheet-actions.js',

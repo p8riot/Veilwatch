@@ -665,10 +665,10 @@
         const standardHuntBpm = gameRules.heartRate?.allGhostThreshold || 100;
         const huntBpm = Number(ghost.huntThresholdBpm) || standardHuntBpm;
         const stats = [
-            ["Base Speed", baseDisplay],
-            ["LOS Speed", losDisplay],
+            ["Base Speed", ghost.huntBehaviorMimic ? "Dynamic (hunt mimic)" : baseDisplay],
+            ["LOS Speed", ghost.huntBehaviorMimic ? "Dynamic (hunt mimic)" : losDisplay],
             ["LOS Range", `${speedLabel("los", ghost.los)}${Number.isFinite(Number(losMeters)) ? ` (${losMeters}m)` : ""}`],
-            ["Holy Water", `${speedLabel("hw", ghost.hw)}${Number.isFinite(Number(holySeconds)) ? ` (${holySeconds}s)` : ""}`],
+            ["Holy Water", ghost.huntBehaviorMimic ? "Dynamic (hunt mimic)" : ghost.hw === "None" ? "None (0s)" : `${speedLabel("hw", ghost.hw)}${Number.isFinite(Number(holySeconds)) ? ` (${holySeconds}s)` : ""}`],
             ["Hunt Cooldown", `${speedLabel("cooldown", ghost.cooldown)}${Number.isFinite(Number(cooldownSeconds)) ? ` (${cooldownSeconds}s)` : ""}`],
             ["Natural Hunt Threshold", `${huntBpm} BPM${huntBpm < standardHuntBpm ? " (Early)" : " (Standard)"}`]
         ];
@@ -676,8 +676,8 @@
         const special = [];
         if (ghost.forced) special.push(`<li><strong>Forced Evidence:</strong> ${escapeHtml(ghost.forced)}</li>`);
         if (ghost.huntThresholdBpm) special.push(`<li><strong>Natural Hunt Threshold:</strong> ${escapeHtml(ghost.huntThresholdBpm)} BPM average team heart rate</li>`);
-        if (ghost.huntBehaviorMimic) special.push('<li><strong>Hunt Mimic:</strong> Hunt behavior can mimic other ghosts. Check multiple clues before ruling it out.</li>');
-        if (ghost.specialDiminishing) special.push(`<li><strong>Special Diminishing Rule:</strong> May provide ${escapeHtml(ghost.specialDiminishingExtra || 1)} extra behavior-generated Diminishing evidence.</li>`);
+        if (ghost.huntBehaviorMimic) special.push('<li><strong>Hunt Mimic:</strong> Can imitate applicable hunt movement and disorientation, but keeps its own range, cooldown, eligibility, evidence and passive interactions. Cannot repeat the same imitation in consecutive hunts.</li>');
+        if (ghost.specialDiminishing) special.push(`<li><strong>Special Diminishing Rule:</strong> Adds ${escapeHtml(ghost.specialDiminishingExtra || 1)} distinct diminishing type beyond the configured allowance, even with zero real evidence. The extra may overlap its assigned pool but cannot be Freezing. At 0–2 real slots, ordinary diminishing types may also overlap; at 3 real slots, only the extra type may overlap.</li>`);
 
         return `
             <article class="knowledge-screen ghost-profile" aria-labelledby="screenHeading">
@@ -1020,7 +1020,7 @@
                     title = "Cheat Sheet";
                     body = `<article class="reference-article field-reference-card">
                         <h2>Veilwatch Field Reference</h2>
-                        <p>Ghost speeds, interactions, evidence and hunt timing, aligned with the Paranormal Tracker. Use the buttons below to download the sheet or open the readable full-size viewer.</p>
+                        <p>Ghost speeds, interactions, evidence and hunt timing, aligned with the Paranormal Tracker. Use the sheet for normal categories and confirmed interactions; conditional speeds require context. Wisp’s light/dark speeds are estimates. All 12 real/diminishing count combinations are supported, and Marid’s extra allowance counts distinct types. Download the sheet or open the full-size viewer.</p>
                         <div class="profile-link-row">
                             <button type="button" class="secondary-button field-reference-action" onclick="window.veilwatchCheatSheet.download(event)">Download Cheat Sheet (PNG)</button>
                             <button type="button" class="secondary-button field-reference-action" onclick="window.veilwatchCheatSheet.openViewer(event)">Open full size</button>
@@ -1072,11 +1072,11 @@
                     break;
                 case "difficulty":
                     title = "Difficulty";
-                    body = `<article class="reference-article"><h2>Standard versus custom</h2><p>Standard difficulties include Training, Novice, Intermediate, Expert and Master. Reported real/diminishing evidence counts include 3/0, 2/1 and 1/2. Check your contract settings; zero-evidence contracts may not have forced evidence.</p><p>Browse custom difficulty options below. Changing your contract settings must be done in the game.</p></article>${renderMechanicsGroups(["Custom difficulty options"])}`;
+                    body = `<article class="reference-article"><h2>Standard versus custom</h2><p>Standard difficulties include Training, Novice, Intermediate, Expert and Master. Custom Identify contracts allow all 12 combinations of 0–3 real and 0–2 diminishing evidence. Set both counts independently in the tracker. Forced evidence occupies one real slot when at least one is enabled. Marid adds one distinct diminishing type beyond the configured count.</p><p>Browse custom difficulty options below. Changing your contract settings must be done in the game.</p></article>${renderMechanicsGroups(["Custom difficulty options"])}`;
                     break;
                 case "mechanics":
                     title = "Mechanics";
-                    body = `<article class="reference-article"><h2>Hunts and player status</h2><p>Ordinary hunt cooldown, Holy Water disorientation during a hunt, and prevention of a subsequent hunt are separate timers. Reported disorientation lasts 3 or 5 seconds. Reported hunt prevention is 120 seconds for Demon/Wisp and 90 seconds for Tariaksuq; exact timing may vary.</p><p>Higher heart rate increases hunt likelihood. Exact hunt probability and recovery rates are unknown. Use the timings below as estimates.</p><div class="profile-link-row"><button type="button" class="secondary-button" data-reference-view="difficulty">Difficulty</button><button type="button" class="secondary-button" data-reference-view="equipment:holy-water">Holy Water</button><button type="button" class="secondary-button" data-route="field-tools">Field Tools</button></div></article>${renderMechanicsGroups(["Hunt cooldown notes"])}<div class="reference-stack">${knowledge.mechanics.map((item) => `<article class="reference-article"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.text)}</p></article>`).join("")}${knowledge.heartRateRanges.length ? `<article class="reference-article"><h3>Heart Rate Status Ranges</h3><ul class="knowledge-list">${knowledge.heartRateRanges.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></article>` : ""}</div>`;
+                    body = `<article class="reference-article"><h2>Hunts and player status</h2><p>Ordinary hunt cooldown, Holy Water disorientation during a hunt, and prevention of a subsequent hunt are separate timers. Disorientation is 3 or 5 seconds, zero for Hupia, and variable for Puca. Ordinary cooldowns are 40, 60 or 90 seconds. Reported hunt prevention is 120 seconds for Demon/Wisp and 90 seconds for Tariaksuq; exact timing may vary.</p><p>Ordinary hunt eligibility is about 77 BPM for Demon, Hupia and Wiederganger and 100 BPM for others, averaged across investigators inside the location. Neither eligibility nor timer expiry guarantees an immediate hunt. Exact hunt probability and timer boundaries are not established.</p><div class="profile-link-row"><button type="button" class="secondary-button" data-reference-view="difficulty">Difficulty</button><button type="button" class="secondary-button" data-reference-view="equipment:holy-water">Holy Water</button><button type="button" class="secondary-button" data-route="field-tools">Field Tools</button></div></article>${renderMechanicsGroups(["Hunt cooldown notes"])}<div class="reference-stack">${knowledge.mechanics.map((item) => `<article class="reference-article"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.text)}</p></article>`).join("")}${knowledge.heartRateRanges.length ? `<article class="reference-article"><h3>Heart Rate Status Ranges</h3><ul class="knowledge-list">${knowledge.heartRateRanges.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul></article>` : ""}</div>`;
                     break;
                 case "characters":
                     title = "Characters & Appearances";
@@ -1147,11 +1147,11 @@
                         <div><dt>Diminishing allowed</dt><dd>${entry.diminishingAllowed ? "Yes" : "No"}</dd></div>
                         <div><dt>Voice aliases</dt><dd>${entry.aliases.map(escapeHtml).join(", ")}</dd></div>
                     </dl>
+                    ${guide ? `<p>${escapeHtml(guide.note)}</p>` : ""}
                 </article>
                 <article class="reference-article">
                     <h3>Affixer Matrix Cleanse Reference: ${escapeHtml(entry.cleanseName)}</h3>
                     ${levels}
-                    ${guide ? `<p>${escapeHtml(guide.note)}</p>` : ""}
                     <button class="secondary-button" type="button" data-route="affixer-matrix">Open Affixer Matrix</button>
                 </article>
                 ${renderEvidenceExamples(entry.cleanseName)}
@@ -1384,25 +1384,6 @@
                         
                         <div><dt>Privacy</dt><dd>Local settings and notes. No Veilwatch account required.</dd></div>
                     </dl>
-                    <h3>What's New</h3>
-                    <ul class="knowledge-list">
-                        <li>Expanded the Affixer Matrix Audio Reference to include all ghost response recordings, and clarified Iblis appearance observations for all locations.</li>
-                        <li>Fixed local-file Cheat Sheet downloads and audio playback; simplified special recording labels.</li>
-                        <li>Centralized the Map Picker and real-world lore, simplified Affixer Matrix notes, expanded Unique Ghost Responses, and improved Cheat Sheet downloads and zoom controls.</li>
-                        <li>Improved the Paranormal Tracker Expand All card layout.</li>
-                        <li>Updated the downloadable Veilwatch Cheat Sheet with clearer wording and a more concise field reference.</li>
-                        <li>Corrected Wisp base and line-of-sight speed to Slow, with faster movement in light.</li>
-                        <li>Both investigation trackers in one companion, with candidate explanations, evidence guides and preserved investigation state.</li>
-                        <li>Expanded ghost, character, equipment, location, artifact and gameplay references, with search and related entries.</li>
-                        <li>Playable Spirit Box responses, grouped by ordinary evidence level and special responses, plus a wider Sound Library and authentic footstep samples.</li>
-                        <li>Immediately playable speed and surface footstep comparisons, individual sound clips, optional tap-to-measure cadence, personal profiles and separate comparison backups.</li>
-                        <li>Expanded practical equipment guides, missing device entries, individual equipment sound buttons, more authentic interaction sounds and selectable footstep comparison duration.</li>
-                        <li>Updated UV markings, writing and orb examples in the relevant equipment guides, plus Generic Flashlight artwork and KII EMF tone examples.</li>
-                        <li>Improved settings, local notes, recovery safeguards and offline support.</li>
-                    </ul>
-                    <h3>Reference limitations</h3>
-                    <p class="setting-help">Game information may change with updates. UV markings may look different during an investigation. Ordinary Spirit Box levels follow the number of spoken words; special response pools may behave differently. Footstep playback estimates timing using 1 meter per step. Personal timing can improve comparisons. Do not identify a ghost by sound alone. Use multiple clues during investigations.</p>
-                    <p class="setting-help">Equipment prices may change.</p>
                     <h3>Rights &amp; Permissions</h3>
                     <p class="setting-help">Created by <a href="https://linktr.ee/p8riot" target="_blank" rel="noopener noreferrer">p8riot</a>. Built using the p8Core App Builder.</p>
                     <p class="setting-help">An affiliate of <a href="https://www.youtube.com/@themidnightwirehq" target="_blank" rel="noopener noreferrer">The Midnight Wire HQ</a>.</p>
