@@ -16,6 +16,11 @@ Veilwatch is an unofficial companion for **The Other Side**, designed to help yo
 
 Open the website in a browser and choose a tool from the home screen. No Veilwatch account is required. On compatible browsers, use the browser's install option to add the app to your device. Settings and notes are stored locally; export a backup in Settings before switching devices or clearing browser data.
 
+## What's new in v1.27.10
+
+- Removed the standalone reference web pages and their sitemap entries. In-app Reference and the current downloadable Veilwatch Cheat Sheet remain available.
+- Confirmed the older Quibble Cheat Sheet is not bundled.
+
 ## What's new in v1.27.9
 
 - Clarified Identify evidence thresholds and how to distinguish qualifying readings from diminishing evidence.

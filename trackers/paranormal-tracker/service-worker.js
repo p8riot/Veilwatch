@@ -1,6 +1,6 @@
 "use strict";
 
-const RELEASE = "1.27.9";
+const RELEASE = "1.27.10";
 const APP_SHELL = [
     "./footstep-clips/carpet-variation-01.mp3",
     "./footstep-clips/carpet-variation-02.mp3",

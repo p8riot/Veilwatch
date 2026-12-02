@@ -1,7 +1,7 @@
 window.tosKnowledge = {
     "metadata": {
         "schemaVersion": 1,
-        "generatedFor": "Veilwatch 1.27.9",
+        "generatedFor": "Veilwatch 1.27.10",
         "paranormalTracker": {
             "version": "2.3.1",
             "entry": "trackers/paranormal-tracker/Index.html",
