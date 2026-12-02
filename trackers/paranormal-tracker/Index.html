@@ -324,7 +324,7 @@ h1 {
 .reference-container.tabs-mode .tabs-nav {
     display: flex;
     gap: 5px;
-    overflow-x: auto;
+    flex-wrap: wrap;
     border-bottom: 1px solid var(--border);
     padding-bottom: 8px;
 }
@@ -459,7 +459,7 @@ h1 {
 }
 .reference-container.all-mode .ref-card-hr #playerInputs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     margin-bottom: 10px;
 }
@@ -1108,7 +1108,7 @@ h1 {
     gap: 8px;
     margin: 8px 0;
 }
-.cheatsheet-actions a {
+.cheatsheet-actions button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1116,6 +1116,19 @@ h1 {
     text-decoration: none;
     text-align: center;
 }
+.cheatsheet-actions button { border: 1px solid var(--border-strong); background: var(--surface, #222); color: var(--text, #eee); border-radius: 5px; padding: 8px 12px; }
+.unique-response-note { font-size: .85rem; line-height: 1.45; }
+.unique-response-phrases { margin: 8px 0; }
+.unique-response-phrases summary { cursor: pointer; }
+.unique-response-player { width: 100%; min-width: 0; }
+.unique-response-player label { display: block; margin: 8px 0; font-size: .85rem; }
+.unique-response-player select, .unique-response-player input { display: block; width: 100%; max-width: 100%; margin-top: 4px; color: var(--text, #eee); background: var(--surface, #222); border: 1px solid var(--border-strong); padding: 6px; }
+.unique-response-player button { color: var(--text, #eee); background: var(--surface, #222); border: 1px solid var(--border-strong); border-radius: 5px; min-height: 44px; padding: 6px; cursor: pointer; overflow-wrap: anywhere; }
+.unique-response-player .response-clip-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 6px; }
+.unique-response-player p { font-size: .8rem; }
+.cheatsheet-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sheet-download-status { flex: 1 0 100%; text-align: center; font-size: .8rem; }
+.sheet-download-status:empty { display: none; }
 .cheatsheet-image-link {
     display: block;
     width: 100%;
@@ -2754,6 +2767,29 @@ These rules intentionally appear later so they can override base rules.
     gap:14px;
     padding-bottom:28px;
 }
+/* Pack cards independently, so tall notes do not hold up the next row. */
+@media screen and (min-width:769px) {
+    .reference-container.all-mode.masonry-ready {
+        grid-auto-rows:4px;
+        grid-auto-flow:row dense;
+        row-gap:0;
+    }
+    .reference-container.all-mode.masonry-ready .tabs-content > .ghost-card {
+        grid-row-end:span var(--reference-row-span, 1);
+        align-self:start;
+        min-width:0;
+    }
+}
+.reference-container .ref-card-hr #playerInputs > div {
+    min-width:0;
+}
+.reference-container .ref-card-hr #playerInputs input[type="number"] {
+    flex:1 1 75px;
+    min-width:0;
+}
+.reference-container .ref-card-hr #playerInputs label {
+    flex-shrink:0;
+}
 .reference-container .ghost-card {
     padding:12px;
     gap:8px;
@@ -3072,12 +3108,10 @@ These rules intentionally appear later so they can override base rules.
                         <button type="button" class="tab-btn" data-tab-id="cheatsheet" onclick="switchTab('cheatsheet')">Cheat Sheet</button>
                         <button class="tab-btn" data-tab-id="heart-rate" onclick="switchTab('heart-rate')">Heart Rate Calculator</button>
                         <button class="tab-btn" data-tab-id="spirit-box" onclick="switchTab('spirit-box')">Spirit Box Phrases</button>
-                        <button class="tab-btn" data-tab-id="skia-audio" onclick="switchTab('skia-audio')">Skia Unique Audio</button>
+                        <button class="tab-btn" data-tab-id="skia-audio" onclick="switchTab('skia-audio')">Unique Ghost Responses</button>
                         <button class="tab-btn" data-tab-id="iblis" onclick="switchTab('iblis')">Iblis Shapeshifting</button>
-                        
-                        <button class="tab-btn" data-tab-id="map-picker" onclick="switchTab('map-picker')">Map Picker</button>
-                        
-                        <button class="tab-btn" data-tab-id="real-world-lore" onclick="switchTab('real-world-lore')">Real-World Lore</button>
+
+
                     </div>
                     
                     <div class="tabs-content">
@@ -3108,20 +3142,6 @@ These rules intentionally appear later so they can override base rules.
                                 <span class="behavior-point"><strong>Lights:</strong> a light exploding counts as the ghost turning a light off. Wisp can turn lights on but cannot turn them off. Players can also turn lights on, and too many active lights can trip/overload the main breaker; that resulting power loss is not a direct main-breaker interaction. Player illumination is dynamic, so being closer to active light sources provides more protection from anxiety than simply standing somewhere in a lit room.</span>
 
                             </div>
-                        </div>
-
-                        <div class="ghost-card ref-card-cheatsheet" data-tab-panel="cheatsheet">
-                            <div class="ghost-header">
-                                <div class="ghost-name" style="color: var(--accent);">Veilwatch Cheat Sheet</div>
-                            </div>
-                            <div class="cheatsheet-credit">Created by <a href="https://linktr.ee/p8riot" target="_blank" rel="noopener noreferrer">p8riot</a>. Game information may change with updates.</div>
-                            <div class="cheatsheet-actions">
-                                <a class="ref-mode-btn" href="./Veilwatch_Field_Reference.png" download="Veilwatch_Field_Reference.png">Download Cheat Sheet (PNG)</a>
-                                <a class="ref-mode-btn" href="./Veilwatch_Field_Reference.png" target="_blank" rel="noopener noreferrer">Open full size</a>
-                            </div>
-                            <a class="cheatsheet-image-link" href="./Veilwatch_Field_Reference.png" target="_blank" rel="noopener noreferrer" aria-label="Open Veilwatch Cheat Sheet full size">
-                                <img class="cheatsheet-image" src="./Veilwatch_Field_Reference.png" alt="Veilwatch illustrated ghost identification cheat sheet, including evidence assignments, ghost behaviors, speeds and hunt timing. Created by p8riot." loading="lazy" decoding="async">
-                            </a>
                         </div>
 
                         <div class="ghost-card ref-card-hr" data-tab-panel="heart-rate">
@@ -3170,8 +3190,10 @@ These rules intentionally appear later so they can override base rules.
 
                         <div class="ghost-card ref-card-audio" data-tab-panel="skia-audio">
                             <div class="ghost-header">
-                                <div class="ghost-name" style="color: #ffa500;">Skia Unique Audio Responses</div>
+                                <div class="ghost-name" style="color: #ffa500;">Unique Ghost Responses</div>
                             </div>
+                            <p class="unique-response-note">Listen to special ghost responses and location-specific voice pools. Ordinary location responses are not proof of a ghost type. Recording names are approximate; use several clues.</p>
+                            <details class="unique-response-phrases"><summary>Previously documented Skia phrases</summary>
                             <div class="ghost-behavior" style="border-top: none; padding-top: 5px;">
                                 <span class="behavior-point">“That wasn't very friendly.”</span>
                                 <span class="behavior-point">“I don't want to hurt you.“</span>
@@ -3185,6 +3207,8 @@ These rules intentionally appear later so they can override base rules.
                                 <span class="behavior-point">"Please, you should leave now."</span>
                                 <span class="behavior-point">"I'm sorry, she made me like this."</span>
                             </div>
+                            </details>
+                            <div id="uniqueGhostAudio" class="unique-response-player"></div>
                         </div>
 
                         <div class="ghost-card ref-card-emf" data-tab-panel="iblis">
@@ -3192,46 +3216,32 @@ These rules intentionally appear later so they can override base rules.
                                 <div class="ghost-name" style="color: #ff4444;">Iblis Shapeshifting Information</div>
                             </div>
                             <div class="ghost-behavior" style="border-top: none; padding-top: 5px;">
-                                <span class="behavior-point"><strong class="iblis-location">St. Joseph’s Orphanage (Henry)</strong> <strong class="iblis-label">Normal model:</strong> Dirty face, white eyes and red eye bags, dirty plaid baby blue shirt, dark gray Scottish overalls, dark blue knee socks and brown leather shoes. <strong class="iblis-label">Shapeshift cosmetics:</strong> Clean face, blue eyes, clean plaid baby blue shirt, dark gray Scottish overalls, dark blue knee socks and brown leather shoes.</span>
-                                <span class="behavior-point"><strong class="iblis-location">Abaddon Hallows (Abigail)</strong> <span class="iblis-note">Only ghost model that has only 1 change.</span> <strong class="iblis-label">Normal model:</strong> Black habit and white collar. <strong class="iblis-label">Shapeshift cosmetics:</strong> Red habit and black collar.</span>
-                                <span class="behavior-point"><strong class="iblis-location">Summerhill Psychiatric Institution (Stevie)</strong> <strong class="iblis-label">Normal model:</strong> White straight jacket dress, with brown leather belts. <strong class="iblis-label">Shapeshift cosmetics:</strong> Black straight jacket dress, with red leather belts // Red straight jacket dress, with black leather belts.</span>
-                                <span class="behavior-point"><strong class="iblis-location">Stone Manor Plantation (Victoria)</strong> <strong class="iblis-label">Normal model:</strong> Dark purple flower crown, black dress, veiny décolleté and black mesh fingerless gloves. <strong class="iblis-label">Shapeshift cosmetics:</strong> Red flower crown, red hair tips, bloody mouth, red ruffles on a black dress, translucent mesh fingerless gloves and red shoes // White flower crown, bloody mouth, white dress, white mesh fingerless gloves and white shoes.</span>
-                                <span class="behavior-point"><strong class="iblis-location">317 Aspen Heights (Jennifer)</strong> <strong class="iblis-label">Normal model:</strong> Black hair, black jacket, white crop top, cropped 3/4 white gym pants and black sneakers. Gray face, eyes and lips. <strong class="iblis-label">Shapeshift cosmetics:</strong> Red hair, red jacket, red top, cropped 3/4 pink gym pants and red shoelaces // Red hair, blue jacket, blue top, cropped 3/4 gray gym pants and blue shoelaces</span>
-                                <span class="behavior-point"><strong class="iblis-location">1205 Cedar Street (Jebediah)</strong> <strong class="iblis-label">Normal model:</strong> White t-shirt and dark blue pants and bloody mouth and cheeks. <strong class="iblis-label">Shapeshift cosmetics:</strong> White tank top with dark pants, bloody elbows and left mouth side showing teeth // Striped gray shirt and dark pants, bloody right eye and chest area.</span>
-                                <span class="behavior-point"><strong class="iblis-location">12 Ravenwood Lane (Gary)</strong> <strong class="iblis-label">Normal model:</strong> White polka dot jester hat and pants, with white face makeup, bloody spots on face, arms and upper body. <strong class="iblis-label">Shapeshift cosmetics:</strong> Green jester hat and green plaid pants, with different makeup // Beige polka dot jester hat and pants, with no makeup.</span>
+                                <p>Iblis can briefly change its appearance during hunts. The changes are cosmetic, not a different character model. Watch for a change in clothing, face or makeup; seeing only one appearance does not rule Iblis out.</p>
+                                <p>These are reported appearances from the character reference. Some character names are community labels.</p>
+                                <span class="behavior-point"><strong class="iblis-location">St. Joseph’s Orphanage (Henry)</strong> <strong class="iblis-label">Normal model:</strong> Dirty face, white eyes and red eye bags, dirty plaid baby blue shirt, dark gray Scottish overalls, dark blue knee socks and brown leather shoes. <strong class="iblis-label">Reported alternate:</strong> Clean face, blue eyes, clean plaid baby blue shirt, dark gray Scottish overalls, dark blue knee socks and brown leather shoes. <span class="iblis-note">One alternate is documented; additional changes remain unverified.</span></span>
+                                <span class="behavior-point"><strong class="iblis-location">Abaddon Hallows East, East (Partial) and West (Abigail)</strong> <span class="iblis-note">One alternate is documented.</span> <strong class="iblis-label">Normal model:</strong> Black habit and white collar. <strong class="iblis-label">Reported alternate:</strong> Red habit and black collar.</span>
+                                <span class="behavior-point"><strong class="iblis-location">Summerhill Psychiatric Institution (Stevie)</strong> <strong class="iblis-label">Normal model:</strong> White straitjacket dress, with brown leather belts. <strong class="iblis-label">Reported alternate:</strong> Black straitjacket dress, with red leather belts | Alternate 2: Red straitjacket dress, with black leather belts.</span>
+                                <span class="behavior-point"><strong class="iblis-location">Stone Manor Plantation (Victoria)</strong> <strong class="iblis-label">Normal model:</strong> Dark purple flower crown, black dress, veiny décolleté and black mesh fingerless gloves. <strong class="iblis-label">Reported alternate:</strong> Red flower crown, red hair tips, bloody mouth, red ruffles on a black dress, translucent mesh fingerless gloves and red shoes | Alternate 2: White flower crown, bloody mouth, white dress, white mesh fingerless gloves and white shoes.</span>
+                                <span class="behavior-point"><strong class="iblis-location">317 Aspen Heights (Jennifer)</strong> <strong class="iblis-label">Normal model:</strong> Black hair, black jacket, white crop top, cropped 3/4 white gym pants and black sneakers. Gray face, eyes and lips. <strong class="iblis-label">Reported alternate:</strong> Red hair, red jacket, red top, cropped 3/4 pink gym pants and red shoelaces | Alternate 2: Red hair, blue jacket, blue top, cropped 3/4 gray gym pants and blue shoelaces</span>
+                                <span class="behavior-point"><strong class="iblis-location">1205 Cedar Street (Jebediah)</strong> <strong class="iblis-label">Normal model:</strong> White t-shirt and dark blue pants and bloody mouth and cheeks. <strong class="iblis-label">Reported alternate:</strong> White tank top with dark pants, bloody elbows and left mouth side showing teeth | Alternate 2: Striped gray shirt and dark pants, bloody right eye and chest area.</span>
+                                <span class="behavior-point"><strong class="iblis-location">12 Ravenwood Lane (Gary)</strong> <strong class="iblis-label">Normal model:</strong> White polka dot jester hat and pants, with white face makeup, bloody spots on face, arms and upper body. <strong class="iblis-label">Reported alternate:</strong> Green jester hat and green plaid pants, with different makeup | Alternate 2: Beige polka dot jester hat and pants, with no makeup.</span>
+                                <span class="behavior-point"><strong class="iblis-location">Black Meadow Farms (Hans Trapp-associated model)</strong> <span class="iblis-note">Normal and alternate appearances are not verified. The character reference lists two exported appearance objects, but this does not establish playable cosmetic variants.</span></span>
+                                <span class="behavior-point"><strong class="iblis-location">McGavin House (Mr. McGavin)</strong> <span class="iblis-note">Normal and alternate appearances are not verified. The character reference lists two exported appearance objects, but this does not establish playable cosmetic variants.</span></span>
                             </div>
                         </div>
 
-                        <div class="ghost-card ref-card-wheel" data-tab-panel="map-picker" style="align-items: center; text-align: center;">
-                            <div class="ghost-header" style="width: 100%;">
-                                <div class="ghost-name" style="color: #ffd700;">Map Picker</div>
-                            </div>
-                            <div style="position: relative; margin: 15px 0;">
-                                <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 18px solid #ffd700; z-index: 5;"></div>
-                                <canvas id="wheelCanvas" width="450" height="450" style="max-width: 100%; height: auto; border-radius: 50%; border: 2px solid var(--border); background: #1a1a1a;"></canvas>
-                            </div>
-                            <div class="map-filter-controls">
-                                <div class="map-filter-header">
-                                    <div id="mapSelectionCount" class="map-selection-count">9 of 9 maps included</div>
-                                    <div class="map-filter-actions">
-                                        <button id="selectAllMapsBtn" class="map-filter-action" type="button">All</button>
-                                        <button id="clearAllMapsBtn" class="map-filter-action" type="button">None</button>
-                                    </div>
-                                </div>
-                                <div id="mapToggleGrid" class="map-toggle-grid" aria-label="Maps included on the wheel"></div>
-                            </div>
-                            <button id="wheelSpinBtn" class="timer-btn btn-start wheel-spin-btn" onclick="spinWheel()" style="max-width: 200px; width: 100%; margin-top: 12px;">Spin Wheel</button>
-                            <div id="wheelResult" aria-live="polite" style="margin-top: 10px; font-size: 1.1rem; font-weight: bold; color: var(--select-green); min-height: 24px;"></div>
-                        </div>
-
-                        <div class="ghost-card ref-card-lore" data-tab-panel="real-world-lore">
+                        <div class="ghost-card ref-card-cheatsheet" data-tab-panel="cheatsheet">
                             <div class="ghost-header">
-                                <div class="ghost-name" style="color: var(--accent);">Real-World Ghost Lore</div>
+                                <div class="ghost-name" style="color: var(--accent);">Veilwatch Cheat Sheet</div>
                             </div>
-                            <div class="lore-intro">Optional folklore and mythology for players who want to learn more. This section is educational bonus content only and is never used by the identification, evidence, behavior, speed, or voice systems.</div>
-                            <div class="lore-search-wrap"><input id="loreSearch" class="lore-search" type="search" placeholder="Search ghost name, culture, or folklore..." oninput="filterLoreEntries(this.value)" aria-label="Search real-world ghost lore"></div>
-                            <div id="loreEmpty" class="lore-empty">No lore entries match that search.</div>
-                            <div id="realWorldLoreContent" class="lore-list"></div>
+                            <div class="cheatsheet-actions">
+                                <button type="button" class="ref-mode-btn" onclick="window.veilwatchCheatSheet.download(event)">Download Cheat Sheet (PNG)</button>
+                                <button type="button" class="ref-mode-btn" onclick="window.veilwatchCheatSheet.openViewer(event)">Open full size</button>
+                                <span class="sheet-download-status" data-sheet-status role="status"></span>
+                            </div>
+                            <div class="cheatsheet-image-link" aria-label="Veilwatch Cheat Sheet preview">
+                                <img class="cheatsheet-image" width="1024" height="1536" src="./Veilwatch_Field_Reference.png" alt="Veilwatch illustrated ghost identification cheat sheet, including evidence assignments, ghost behaviors, speeds and hunt timing." loading="lazy" decoding="async">
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -4623,22 +4633,6 @@ These rules intentionally appear later so they can override base rules.
         let currentHuntRecord = null;
         let timerInterval = null, seconds = 0, isRunning = false;
 
-        // ----- Map picker data ---------------------------------------------------------
-        const mapList = [
-            "St. Joseph's Orphanage",
-            "Abaddon Hallows West",
-            "Abaddon Hallows East",
-            "Abaddon Hallows East (P)",
-            "Summerhill Psychiatric",
-            "Stone Manor Plantation",
-            "317 Aspen Heights",
-            "1205 Cedar Street",
-            "12 Ravenwood Lane"
-        ];
-        const mapTextColors = ["#ff4444", "#ffa500", "#ffd700", "#32cd32", "#00ffff", "#44aaff", "#bc13fe", "#ff66cc", "#4ecdc4"];
-        const selectedMaps = new Set(mapList);
-        let currentWheelAngle = 0, isSpinning = false, wheelSpinId = 0;
-
         let recognition = null;
         let isListening = false;
 
@@ -5067,7 +5061,7 @@ These rules intentionally appear later so they can override base rules.
                 if (!document.querySelector(`.tabs-nav .tab-btn[data-tab-id="${id}"]`)) errors.push(`Resource panel "${id}" has no matching tab.`);
             });
 
-            ['ghostGrid','evidence-container','btn-real-limit','btn-false-limit','timerDisplay','btnStart','btnStop','micBtn','referenceContainer','wheelCanvas','themeSelect','betaAssistant','betaRemaining','btnPossibleOnly','btnUndo','betaModal'].forEach(id => {
+            ['ghostGrid','evidence-container','btn-real-limit','btn-false-limit','timerDisplay','btnStart','btnStop','micBtn','referenceContainer','themeSelect','betaAssistant','betaRemaining','btnPossibleOnly','btnUndo','betaModal'].forEach(id => {
                 if (!document.getElementById(id)) errors.push(`Missing critical UI element #${id}.`);
             });
 
@@ -5609,6 +5603,7 @@ These rules intentionally appear later so they can override base rules.
             if (!container || !button) return;
             const collapsed = !container.classList.contains('is-collapsed');
             container.classList.toggle('is-collapsed', collapsed);
+            if (collapsed) window.veilwatchResponseAudio?.stop();
             button.textContent = collapsed ? 'Show' : 'Hide';
             button.classList.toggle('active', collapsed);
             button.setAttribute('aria-expanded', String(!collapsed));
@@ -6275,20 +6270,6 @@ These rules intentionally appear later so they can override base rules.
             if (contentArea) contentArea.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function pickMapByVoice() {
-            setRefMode('tabs');
-            switchTab('map-picker');
-
-            requestAnimationFrame(() => {
-                const wheel = document.getElementById('wheelCanvas');
-                const wheelCard = wheel ? wheel.closest('.ghost-card') : null;
-                if (wheelCard) {
-                    wheelCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-                spinWheel();
-            });
-        }
-
         function initVoiceRecognition() {
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (!SpeechRecognition) {
@@ -6435,7 +6416,7 @@ These rules intentionally appear later so they can override base rules.
                         action: "spin-map"
                     }, "*");
                 } else {
-                    pickMapByVoice();
+                    window.open("../../index.html#/field-tools", "_blank", "noopener,noreferrer");
                 }
                 return;
             }
@@ -6835,12 +6816,11 @@ These rules intentionally appear later so they can override base rules.
             setRefMode(safeStorageGet('paranormal-tracker-ref-mode') || 'tabs', false);
             switchTab(safeStorageGet('paranormal-tracker-ref-tab') || 'notes', false);
             restoreReferenceWorkspaceState();
-            initMapSelector();
-            drawWheel();
+            window.veilwatchResponseAudio?.mount(document.getElementById("uniqueGhostAudio"), "unique");
+            initReferenceMasonry();
             initVoiceRecognition();
             initHrCalculator();
             updateHuntRecordControls();
-            renderRealWorldLore();
             validateTrackerData();
             updateUndoAndHistoryUI();
             updateBetaAssistant();
@@ -6953,11 +6933,40 @@ These rules intentionally appear later so they can override base rules.
             filterGhostsKeepingSidebarControl(btn);
         }
 
+        // Keep a single DOM and the same controls in both views. Re-measure after
+        // resizing, image loading, or expanding a reference card's contents.
+        function initReferenceMasonry() {
+            const container = document.getElementById('referenceContainer');
+            const cards = [...container.querySelectorAll('.tabs-content > .ghost-card[data-tab-panel]')];
+            if (!window.ResizeObserver) return;
+            let pending = false;
+            const schedule = () => {
+                if (pending) return;
+                pending = true;
+                requestAnimationFrame(() => {
+                    pending = false;
+                    if (!container.classList.contains('all-mode') || !container.getBoundingClientRect().width) return;
+                    cards.forEach(card => {
+                        const span = String(Math.ceil((card.getBoundingClientRect().height + 14) / 4));
+                        if (card.style.getPropertyValue('--reference-row-span') !== span) {
+                            card.style.setProperty('--reference-row-span', span);
+                        }
+                    });
+                    container.classList.add('masonry-ready');
+                });
+            };
+            const observer = new ResizeObserver(schedule);
+            observer.observe(container);
+            cards.forEach(card => observer.observe(card));
+            schedule();
+        }
+
         function setRefMode(mode, persist = true) {
             const container = document.getElementById('referenceContainer');
             const btnTabs = document.getElementById('ref-btn-tabs');
             const btnAll = document.getElementById('ref-btn-all');
             const normalizedMode = mode === 'all' ? 'all' : 'tabs';
+            if (normalizedMode === 'tabs') window.veilwatchResponseAudio?.stop();
 
             if(normalizedMode === 'tabs') {
                 container.classList.remove('all-mode');
@@ -6976,188 +6985,14 @@ These rules intentionally appear later so they can override base rules.
         function switchTab(tabId, persist = true) {
             const tabs = document.querySelectorAll('.tabs-nav .tab-btn[data-tab-id]');
             const panels = document.querySelectorAll('.tabs-content > .ghost-card[data-tab-panel]');
-            const localTabs = new Set(['notes', 'heart-rate', 'cheatsheet']);
-            const valid = localTabs.has(tabId) && [...tabs].some(tab => tab.dataset.tabId === tabId);
+            const valid = [...tabs].some(tab => tab.dataset.tabId === tabId)
+                && [...panels].some(panel => panel.dataset.tabPanel === tabId);
             const targetId = valid ? tabId : 'notes';
+            if (targetId !== 'skia-audio' && !document.getElementById('referenceContainer').classList.contains('all-mode')) window.veilwatchResponseAudio?.stop();
 
             tabs.forEach(tab => tab.classList.toggle('active', tab.dataset.tabId === targetId));
             panels.forEach(panel => panel.classList.toggle('active-tab-panel', panel.dataset.tabPanel === targetId));
             if (persist) safeStorageSet('paranormal-tracker-ref-tab', targetId);
-        }
-
-        // ============================================================================
-        // [JS-14] MAP PICKER
-        // ============================================================================
-        function getActiveMaps() {
-            return mapList.filter(map => selectedMaps.has(map));
-        }
-
-        function initMapSelector() {
-            const grid = document.getElementById('mapToggleGrid');
-            const selectAllBtn = document.getElementById('selectAllMapsBtn');
-            const clearAllBtn = document.getElementById('clearAllMapsBtn');
-            if (!grid || !selectAllBtn || !clearAllBtn) return;
-
-            grid.innerHTML = '';
-            mapList.forEach(map => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'map-toggle-btn';
-                btn.dataset.map = map;
-                btn.textContent = map;
-                btn.addEventListener('click', () => toggleMapOnWheel(map));
-                grid.appendChild(btn);
-            });
-
-            selectAllBtn.addEventListener('click', () => setAllMaps(true));
-            clearAllBtn.addEventListener('click', () => setAllMaps(false));
-            updateMapSelectorUI();
-        }
-
-        function toggleMapOnWheel(map) {
-            if (isSpinning) return;
-            if (selectedMaps.has(map)) selectedMaps.delete(map);
-            else selectedMaps.add(map);
-
-            currentWheelAngle = 0;
-            const result = document.getElementById('wheelResult');
-            if (result) result.innerText = '';
-            updateMapSelectorUI();
-            drawWheel();
-        }
-
-        function setAllMaps(includeAll) {
-            if (isSpinning) return;
-            selectedMaps.clear();
-            if (includeAll) mapList.forEach(map => selectedMaps.add(map));
-
-            currentWheelAngle = 0;
-            const result = document.getElementById('wheelResult');
-            if (result) result.innerText = includeAll ? '' : 'Select at least one map.';
-            updateMapSelectorUI();
-            drawWheel();
-        }
-
-        function updateMapSelectorUI() {
-            const activeMaps = getActiveMaps();
-            const count = document.getElementById('mapSelectionCount');
-            const spinBtn = document.getElementById('wheelSpinBtn');
-            const selectAllBtn = document.getElementById('selectAllMapsBtn');
-            const clearAllBtn = document.getElementById('clearAllMapsBtn');
-
-            if (count) count.innerText = `${activeMaps.length} of ${mapList.length} maps included`;
-            document.querySelectorAll('.map-toggle-btn').forEach(btn => {
-                const isActive = selectedMaps.has(btn.dataset.map);
-                btn.classList.toggle('active', isActive);
-                btn.setAttribute('aria-pressed', String(isActive));
-                btn.disabled = isSpinning;
-            });
-
-            if (spinBtn) spinBtn.disabled = isSpinning || activeMaps.length === 0;
-            if (selectAllBtn) selectAllBtn.disabled = isSpinning || activeMaps.length === mapList.length;
-            if (clearAllBtn) clearAllBtn.disabled = isSpinning || activeMaps.length === 0;
-        }
-
-        function drawWheel() {
-            const canvas = document.getElementById('wheelCanvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            const activeMaps = getActiveMaps();
-            const centerX = canvas.width / 2;
-            const centerY = canvas.height / 2;
-            const radius = canvas.width / 2 - 5;
-
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            if (activeMaps.length === 0) {
-                ctx.beginPath();
-                ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
-                ctx.fillStyle = '#1a1a1a';
-                ctx.fill();
-                ctx.strokeStyle = '#444';
-                ctx.lineWidth = 2;
-                ctx.stroke();
-                ctx.fillStyle = '#888';
-                ctx.font = "bold 18px 'Segoe UI', sans-serif";
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('No maps selected', centerX, centerY);
-                return;
-            }
-
-            const numSlices = activeMaps.length;
-            const sliceAngle = (2 * Math.PI) / numSlices;
-            const sliceColors = ['#2c2c2c', '#1e1e1e', '#383838', '#222222'];
-
-            for (let i = 0; i < numSlices; i++) {
-                const startAngle = currentWheelAngle + (i * sliceAngle);
-                const endAngle = startAngle + sliceAngle;
-
-                ctx.beginPath();
-                ctx.moveTo(centerX, centerY);
-                ctx.arc(centerX, centerY, radius, startAngle, endAngle);
-                ctx.closePath();
-                ctx.fillStyle = sliceColors[i % sliceColors.length];
-                ctx.fill();
-                ctx.strokeStyle = '#444';
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-
-                ctx.save();
-                ctx.translate(centerX, centerY);
-                ctx.rotate(startAngle + sliceAngle / 2);
-                ctx.textAlign = 'right';
-                ctx.textBaseline = 'middle';
-                ctx.fillStyle = mapTextColors[mapList.indexOf(activeMaps[i]) % mapTextColors.length];
-                ctx.font = "bold 13px 'Segoe UI', sans-serif";
-                ctx.fillText(activeMaps[i], radius - 15, 0);
-                ctx.restore();
-            }
-        }
-
-        function spinWheel() {
-            const activeMaps = getActiveMaps();
-            if (isSpinning || activeMaps.length === 0) return;
-
-            isSpinning = true;
-            const spinId = ++wheelSpinId;
-            updateMapSelectorUI();
-            document.getElementById('wheelResult').innerText = 'Selecting location...';
-
-            const totalRotation = (Math.random() * 12 + 18) * Math.PI;
-            const duration = Math.random() * 2000 + 3000;
-            const startTimestamp = performance.now();
-
-            function animate(now) {
-                if (spinId !== wheelSpinId) return;
-
-                const elapsed = now - startTimestamp;
-                const progress = Math.min(elapsed / duration, 1);
-                const easeOut = 1 - Math.pow(1 - progress, 4);
-                currentWheelAngle = (easeOut * totalRotation) % (2 * Math.PI);
-
-                drawWheel();
-
-                if (progress < 1) {
-                    requestAnimationFrame(animate);
-                } else {
-                    isSpinning = false;
-                    calculateWheelWinner(activeMaps);
-                    updateMapSelectorUI();
-                }
-            }
-
-            requestAnimationFrame(animate);
-        }
-
-        function calculateWheelWinner(activeMaps = getActiveMaps()) {
-            if (activeMaps.length === 0) return;
-            const numSlices = activeMaps.length;
-            const sliceAngle = (2 * Math.PI) / numSlices;
-            let pointerAngle = (3 * Math.PI / 2 - currentWheelAngle) % (2 * Math.PI);
-            if (pointerAngle < 0) pointerAngle += 2 * Math.PI;
-            const winningIndex = Math.floor(pointerAngle / sliceAngle) % numSlices;
-            document.getElementById('wheelResult').innerText = `Destination: ${activeMaps[winningIndex]}`;
         }
 
         // ============================================================================
@@ -7219,16 +7054,6 @@ These rules intentionally appear later so they can override base rules.
                 }
             });
 
-            wheelSpinId++;
-            isSpinning = false;
-            currentWheelAngle = 0;
-            selectedMaps.clear();
-            mapList.forEach(map => selectedMaps.add(map));
-            const wheelResult = document.getElementById('wheelResult');
-            if (wheelResult) wheelResult.innerText = '';
-            updateMapSelectorUI();
-            drawWheel();
-            
             for (let i = 1; i <= 6; i++) {
                 const input = document.getElementById(`hr-p${i}`);
                 const checkbox = document.getElementById(`in-p${i}`);
@@ -7410,16 +7235,6 @@ These rules intentionally appear later so they can override base rules.
 
     <!-- All-in-One integration: shared utilities are centralized in the shell. -->
     <style id="tos-all-in-one-tracker-integration">
-        [data-tab-id="spirit-box"],
-        [data-tab-id="skia-audio"],
-        [data-tab-id="iblis"],
-        [data-tab-id="map-picker"],
-        [data-tab-id="real-world-lore"],
-        [data-tab-panel="spirit-box"],
-        [data-tab-panel="skia-audio"],
-        [data-tab-panel="iblis"],
-        [data-tab-panel="map-picker"],
-        [data-tab-panel="real-world-lore"],
         #footerWikiLink,
         #footerCreditsLink {
             display: none !important;
@@ -7637,6 +7452,8 @@ These rules intentionally appear later so they can override base rules.
         #footTap { width: 100%; min-height: 72px; font-size: 1.2em; color: var(--text-main); border-color: var(--accent); }
         .foot-dialog :focus-visible, .foot-shortcut:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     </style>
+    <script src="../affixer-matrix/response-audio.js"></script>
+    <script src="./cheat-sheet-actions.js"></script>
     <script src="./footstep-profile.js"></script>
     <script src="./footsteps.js"></script>
 

@@ -392,6 +392,7 @@
                 if (key === "paranormal-tracker") {
                     // Stop local audio before the frame is hidden or reparented.
                     try { runtime.iframe.contentWindow?.veilwatchFootsteps?.stop(); } catch {}
+                    try { runtime.iframe.contentWindow?.veilwatchResponseAudio?.stop(); } catch {}
                     post(runtime, { type: "tos:pause-footsteps", tracker: key });
                 }
                 requestState(runtime);

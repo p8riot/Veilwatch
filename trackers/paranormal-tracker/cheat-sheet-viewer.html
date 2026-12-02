@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Veilwatch Cheat Sheet Viewer</title>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { height: 100%; margin: 0; background: #08090e; color: #eee; font: 15px system-ui, sans-serif; }
+        body { display: flex; flex-direction: column; overflow: hidden; }
+        .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 10px; border-bottom: 1px solid #514465; background: #18151f; }
+        h1 { font-size: 1rem; margin: 0 8px; color: #d29cff; }
+        button { min-height: 44px; background: #292532; border: 1px solid #655775; border-radius: 6px; color: #fff; padding: 8px 12px; cursor: pointer; font: inherit; }
+        button:hover { background: #41364e; }
+        button:focus-visible, input:focus-visible, #viewport:focus-visible { outline: 2px solid #d29cff; outline-offset: -2px; }
+        button:disabled { opacity: .5; cursor: default; }
+        .zoom-controls { display: flex; align-items: center; gap: 8px; }
+        #zoomSlider { width: clamp(85px, 15vw, 220px); accent-color: #ba8df6; }
+        #zoomStatus { width: 4.2ch; text-align: center; font-variant-numeric: tabular-nums; }
+        #viewport { flex: 1; min-height: 0; overflow: auto; padding: 10px; }
+        #sheet { display: block; max-width: none; height: auto; margin: 0 auto; }
+        [data-sheet-status] { font-size: .8rem; flex-basis: 100%; text-align: center; }
+        [data-sheet-status]:empty { display: none; }
+        @media(max-width:650px) { h1 { flex-basis: 100%; text-align: center; } .toolbar { gap: 5px; padding: 6px; } button { padding: 6px 9px; font-size: .85rem; } }
+    </style>
+</head>
+<body>
+    <header class="toolbar">
+        <h1>Veilwatch Cheat Sheet</h1>
+        <div class="zoom-controls">
+            <button id="zoomOut" type="button" aria-label="Zoom out five percent">−</button>
+            <input id="zoomSlider" type="range" min="5" max="300" step="1" value="100" aria-label="Zoom percentage">
+            <button id="zoomIn" type="button" aria-label="Zoom in five percent">+</button>
+            <output id="zoomStatus" for="zoomSlider">100%</output>
+        </div>
+        <button id="fitWidth" type="button">Fit Width</button>
+        <button id="fitPage" type="button">Fit Page</button>
+        <button id="actualSize" type="button">100%</button>
+        <button id="fullscreen" type="button" hidden>Full Screen</button>
+        <button type="button" onclick="window.veilwatchCheatSheet.download(event)">Download PNG</button>
+        <span data-sheet-status role="status"></span>
+    </header>
+    <main id="viewport" tabindex="0" aria-label="Scrollable cheat sheet">
+        <img id="sheet" src="./Veilwatch_Field_Reference.png" alt="Veilwatch illustrated ghost identification field reference">
+    </main>
+    <script src="./cheat-sheet-actions.js"></script>
+    <script>
+        (() => {
+            "use strict";
+            const image = document.getElementById("sheet");
+            const viewport = document.getElementById("viewport");
+            const slider = document.getElementById("zoomSlider");
+            const status = document.getElementById("zoomStatus");
+            const out = document.getElementById("zoomOut");
+            const inButton = document.getElementById("zoomIn");
+            let zoom = 100, mode = "width";
+            function setZoom(value, nextMode = "manual") {
+                if (!image.naturalWidth) return;
+                const oldWidth = image.offsetWidth || 1, oldHeight = image.offsetHeight || 1;
+                const centerX = (viewport.scrollLeft + viewport.clientWidth / 2 - image.offsetLeft + viewport.offsetLeft) / oldWidth;
+                const centerY = (viewport.scrollTop + viewport.clientHeight / 2) / oldHeight;
+                mode = nextMode;
+                zoom = Math.max(5, Math.min(300, Math.round(value)));
+                image.style.width = `${Math.round(image.naturalWidth * zoom / 100)}px`;
+                slider.value = zoom;
+                status.value = `${zoom}%`;
+                out.disabled = zoom <= 5;
+                inButton.disabled = zoom >= 300;
+                if (mode === "manual") {
+                    viewport.scrollLeft = centerX * image.offsetWidth - viewport.clientWidth / 2 + image.offsetLeft - viewport.offsetLeft;
+                    viewport.scrollTop = centerY * image.offsetHeight - viewport.clientHeight / 2;
+                } else { viewport.scrollLeft = 0; if (mode === "page") viewport.scrollTop = 0; }
+            }
+            function fit(nextMode) {
+                const width = (viewport.clientWidth - 22) / image.naturalWidth;
+                const height = (viewport.clientHeight - 22) / image.naturalHeight;
+                setZoom(Math.floor(100 * (nextMode === "page" ? Math.min(width, height) : width)), nextMode);
+            }
+            out.onclick = () => setZoom(zoom - 5);
+            inButton.onclick = () => setZoom(zoom + 5);
+            slider.oninput = () => setZoom(Number(slider.value));
+            document.getElementById("fitWidth").onclick = () => fit("width");
+            document.getElementById("fitPage").onclick = () => fit("page");
+            document.getElementById("actualSize").onclick = () => setZoom(100);
+            const full = document.getElementById("fullscreen");
+            if (document.fullscreenEnabled && document.documentElement.requestFullscreen) {
+                full.hidden = false;
+                full.onclick = async () => {
+                    try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen(); }
+                    catch (_) { /* Browser may disallow fullscreen. Viewer remains usable. */ }
+                };
+                document.addEventListener("fullscreenchange", () => { full.textContent = document.fullscreenElement ? "Exit Full Screen" : "Full Screen"; });
+            }
+            if (image.complete && image.naturalWidth) fit("width");
+            else image.addEventListener("load", () => fit("width"), {once:true});
+            new ResizeObserver(() => { if (mode !== "manual" && image.naturalWidth) fit(mode); }).observe(viewport);
+        })();
+    </script>
+</body>
+</html>

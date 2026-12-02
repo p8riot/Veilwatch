@@ -2946,3 +2946,7 @@ body[data-route="affixer-matrix"] .app-main {
     object-fit: contain;
     margin: 12px auto;
 }
+
+/* Cheat sheet download feedback. */
+.field-reference-card .sheet-download-status { flex: 1 0 100%; font-size: .85rem; }
+.field-reference-card .sheet-download-status:empty { display: none; }

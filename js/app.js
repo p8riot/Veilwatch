@@ -1020,13 +1020,13 @@
                     title = "Cheat Sheet";
                     body = `<article class="reference-article field-reference-card">
                         <h2>Veilwatch Field Reference</h2>
-                        <p>Ghost speeds, interactions, evidence and hunt timing, aligned with the Paranormal Tracker. Open the image at full size or download a copy for offline use.</p>
+                        <p>Ghost speeds, interactions, evidence and hunt timing, aligned with the Paranormal Tracker. Use the buttons below to download the sheet or open the readable full-size viewer.</p>
                         <div class="profile-link-row">
-                            <a class="secondary-button field-reference-action" href="./trackers/paranormal-tracker/Veilwatch_Field_Reference.png" download="Veilwatch_Field_Reference.png">Download Cheat Sheet (PNG)</a>
-                            <a class="secondary-button field-reference-action" href="./trackers/paranormal-tracker/Veilwatch_Field_Reference.png" target="_blank" rel="noopener noreferrer">Open full size</a>
+                            <button type="button" class="secondary-button field-reference-action" onclick="window.veilwatchCheatSheet.download(event)">Download Cheat Sheet (PNG)</button>
+                            <button type="button" class="secondary-button field-reference-action" onclick="window.veilwatchCheatSheet.openViewer(event)">Open full size</button>
+                            <span class="sheet-download-status" data-sheet-status role="status"></span>
                         </div>
-                        <a href="./trackers/paranormal-tracker/Veilwatch_Field_Reference.png" target="_blank" rel="noopener noreferrer" aria-label="Open Veilwatch Cheat Sheet full size"><img class="field-reference-image" src="./trackers/paranormal-tracker/Veilwatch_Field_Reference.png" alt="Veilwatch illustrated ghost identification cheat sheet, including evidence assignments, ghost behaviors, speeds and hunt timing. Created by p8riot." loading="lazy" decoding="async"></a>
-                        <p>Created by <a href="https://linktr.ee/p8riot" target="_blank" rel="noopener noreferrer">p8riot</a>. Game information may change with updates.</p>
+                        <img class="field-reference-image" src="./trackers/paranormal-tracker/Veilwatch_Field_Reference.png" alt="Veilwatch illustrated ghost identification cheat sheet, including evidence assignments, ghost behaviors, speeds and hunt timing." loading="lazy" decoding="async">
                     </article>`;
                     break;
                 case "evidence":
@@ -1386,6 +1386,10 @@
                     </dl>
                     <h3>What's New</h3>
                     <ul class="knowledge-list">
+                        <li>Expanded the Affixer Matrix Audio Reference to include all ghost response recordings, and clarified Iblis appearance observations for all locations.</li>
+                        <li>Fixed local-file Cheat Sheet downloads and audio playback; simplified special recording labels.</li>
+                        <li>Centralized the Map Picker and real-world lore, simplified Affixer Matrix notes, expanded Unique Ghost Responses, and improved Cheat Sheet downloads and zoom controls.</li>
+                        <li>Improved the Paranormal Tracker Expand All card layout.</li>
                         <li>Updated the downloadable Veilwatch Cheat Sheet with clearer wording and a more concise field reference.</li>
                         <li>Corrected Wisp base and line-of-sight speed to Slow, with faster movement in light.</li>
                         <li>Both investigation trackers in one companion, with candidate explanations, evidence guides and preserved investigation state.</li>

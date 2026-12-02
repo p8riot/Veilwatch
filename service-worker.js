@@ -1,6 +1,6 @@
 "use strict";
 
-const RELEASE = "1.27.1";
+const RELEASE = "1.27.6";
 const APP_SHELL = [
     "./trackers/affixer-matrix/evidence-art/uv-native-t-bloody-handprint-01-bc.png",
     "./trackers/affixer-matrix/evidence-art/uv-native-t-bloody-handprint-03-bc.png",
@@ -358,6 +358,8 @@ const APP_SHELL = [
     "./trackers/paranormal-tracker/service-worker.js",
     "./trackers/paranormal-tracker/TOS_Cheat_Sheet_QB.png",
     "./trackers/paranormal-tracker/Veilwatch_Field_Reference.png",
+    "./trackers/paranormal-tracker/cheat-sheet-viewer.html",
+    "./trackers/paranormal-tracker/cheat-sheet-actions.js",
     "./trackers/paranormal-tracker/icons/paranormal-tracker-192.png",
     "./trackers/paranormal-tracker/icons/paranormal-tracker-512.png",
     "./trackers/paranormal-tracker/icons/apple-touch-icon.png",
@@ -415,6 +417,7 @@ const ENTRY_ROUTES = [
     ["./index.html", "./index.html"],
     ["./trackers/paranormal-tracker/", "./trackers/paranormal-tracker/Index.html"],
     ["./trackers/paranormal-tracker/Index.html", "./trackers/paranormal-tracker/Index.html"],
+    ["./trackers/paranormal-tracker/cheat-sheet-viewer.html", "./trackers/paranormal-tracker/cheat-sheet-viewer.html"],
     ["./trackers/affixer-matrix/", "./trackers/affixer-matrix/cleanse.html"],
     ["./trackers/affixer-matrix/cleanse.html", "./trackers/affixer-matrix/cleanse.html"]
 ];

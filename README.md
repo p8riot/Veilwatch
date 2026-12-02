@@ -16,6 +16,28 @@ Veilwatch is an unofficial companion for **The Other Side**, designed to help yo
 
 Open the website in a browser and choose a tool from the home screen. No Veilwatch account is required. On compatible browsers, use the browser's install option to add the app to your device. Settings and notes are stored locally; export a backup in Settings before switching devices or clearing browser data.
 
+## What's new in v1.27.6
+
+- Expanded Affixer Matrix Audio Reference to all bundled ghost responses while preserving ordinary evidence levels.
+- Updated Iblis appearance notes with all contract locations, distinguishing reported observations from unverified appearances.
+
+## What's new in v1.27.5
+
+- Fixed Cheat Sheet download and response/footstep playback when opening an extracted copy directly in a browser.
+- Removed parenthetical descriptions from special response button labels.
+
+## What's new in v1.27.4
+
+- Centralized the Map Picker in Field Tools and kept real-world lore in the Ghost Encyclopedia.
+- Made Affixer Matrix notes permanently visible in a responsive grid.
+- Fixed Cheat Sheet file downloads and added flexible zoom controls and fit modes.
+- Expanded Unique Ghost Responses using the existing recorded special and appearance-specific response pools.
+
+## What's new in v1.27.2
+
+- Restored all Paranormal Tracker reference tabs, including the downloadable Cheat Sheet.
+- Improved Expand All so cards fill available space below shorter cards, with a single-column layout on small screens.
+
 ## What's new in v1.27.1
 
 - Simplified the illustrated Cheat Sheet and clarified its wording. The updated image is available from both reference locations.

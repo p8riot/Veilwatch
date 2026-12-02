@@ -1880,7 +1880,7 @@
         const item = clipRecord(id), category = classification(id);
         if (!category) return item.label;
         if (!category.special) return `${item.label} · Level ${category.level}`;
-        return `${item.label} · Special response (${["sound", "one word", "multiple words"][category.level - 1]} by name)`;
+        return `${item.label} · Special response`;
     }
     const soundChoices = Object.create(null);
     responseGroupIds.forEach((id, i) => { soundChoices[id] = [groups[i]]; });
@@ -1912,14 +1912,26 @@
         if (!root) return;
         stop();
         root.replaceChildren();
-        let choices = mode === "levels" ? levels : mode === "sounds" ? soundChoices[soundId] : [...groups, {label: "All responses", ids: records.map(r => r.id)}, ...levels];
+        const uniqueGroups = [
+            [4, "Skia — standard appearance"],
+            [5, "Skia — St. Joseph’s Orphanage / Henry"],
+            [6, "Skia — McGavin House"],
+            [7, "Skia — Black Meadow Farms / Hans appearance"],
+            [8, "Banshee — screams"],
+            [1, "Orphanage — ordinary appearance responses"],
+            [2, "McGavin House — ordinary appearance responses"],
+            [3, "Black Meadow Farms — ordinary appearance responses"]
+        ].map(([index, label]) => ({label, ids: groups[index].ids}));
+        const allResponses = {label: "All ghost responses", ids: records.map(r => r.id)};
+        const affixerGroups = [...levels, allResponses, {label: "Standard responses", ids: groups[0].ids}, ...uniqueGroups.slice(5), ...uniqueGroups.slice(0, 5)];
+        let choices = mode === "affixer" ? affixerGroups : mode === "unique" ? uniqueGroups : mode === "levels" ? levels : mode === "sounds" ? soundChoices[soundId] : [...groups, {label: "All responses", ids: records.map(r => r.id)}, ...levels];
         if (lockGroup && initialGroup) choices = choices?.filter(g => g.label === initialGroup);
         const add = (tag, text, parent = root) => { const el = document.createElement(tag); if (text) el.textContent = text; parent.appendChild(el); return el; };
         if (!choices?.length) { add("p", "Playback is not available for this group."); return; }
-        if (!lockGroup) add("h3", mode === "levels" ? "Audio examples" : mode === "sounds" ? "Listen and compare" : "Ghost responses");
-        if (!lockGroup) add("p", mode === "levels" ? "Level 1: nonverbal or unclear sounds. Level 2: one word. Level 3: multiple words. These are ordinary response examples; use what you actually hear during the contract." : mode === "sounds" ? "Listen to individual examples. A sound alone does not confirm a hunt, event or ghost type." : "Browse by response pool or level. Ordinary levels use the sound, one-word and multi-word rule. Special responses stay separate; wording is approximate.");
+        if (!lockGroup && mode !== "unique") add("h3", (mode === "levels" || mode === "affixer") ? "Audio examples" : mode === "sounds" ? "Listen and compare" : "Ghost responses");
+        if (!lockGroup && mode !== "unique") add("p", mode === "affixer" ? "All bundled ghost responses are available. Level 1: nonverbal or unclear sounds. Level 2: one word. Level 3: multiple words. Special responses are listed separately and are not assigned ordinary evidence levels. Record the highest ordinary evidence level actually observed during the contract." : mode === "levels" ? "Level 1: nonverbal or unclear sounds. Level 2: one word. Level 3: multiple words. These are ordinary response examples; use what you actually hear during the contract." : mode === "sounds" ? "Listen to individual examples. A sound alone does not confirm a hunt, event or ghost type." : "Browse by response pool or level. Ordinary levels use the sound, one-word and multi-word rule. Special responses stay separate; wording is approximate.");
         let input = null;
-        if (mode !== "sounds") {
+        if (mode !== "sounds" && mode !== "unique") {
             const local = add("details", ""); add("summary", "Use a local audio copy (optional)", local);
             const label = add("label", "Choose recordings", local);
             input = add("input", "", label); input.type = "file"; input.accept = ".wav,.mp3,audio/wav,audio/mpeg"; input.multiple = true;
@@ -1952,14 +1964,17 @@
                     stop(); const token = generation; selected = button; button.setAttribute("aria-pressed", "true"); status.textContent = `Loading ${item.label}`;
                     try {
                         let clip = loaded.get(id);
-                        if (!clip && clipPath(id)) {
-                            const response = await fetch(new URL(clipPath(id), base));
+                        const path = clipPath(id);
+                        const local = base && new URL(base).protocol === "file:";
+                        if (!clip && path && !local) {
+                            const response = await fetch(new URL(path, base));
                             if (!response.ok) throw Error("Recording unavailable");
                             clip = await response.blob();
                         }
                         if (token !== generation) return;
-                        if (!clip) throw Error("Recording unavailable");
-                        url = URL.createObjectURL(clip); audio = new Audio(url); audio.volume = playbackVolume;
+                        if (clip) url = URL.createObjectURL(clip);
+                        else if (!local || !path) throw Error("Recording unavailable");
+                        audio = new Audio(url || new URL(path, base).href); audio.volume = playbackVolume;
                         audio.addEventListener("ended", () => { if (token === generation) { stop(); status.textContent = "Playback finished."; } }, { once: true });
                         await audio.play(); if (token === generation) status.textContent = `Playing ${item.label}`;
                     } catch { if (token === generation) { stop(); status.textContent = "Could not play this recording."; } }

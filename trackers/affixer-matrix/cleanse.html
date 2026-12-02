@@ -2633,7 +2633,7 @@ Readable phone-guide-inspired category cards; original command queue retained.
     <header id="top">
         <div class="header-btn-group">
             <button class="hdr-btn" type="button" onclick="resetAll()">Reset</button>
-            <button class="hdr-btn ref-btn" type="button" onclick="jumpToFieldNotes()">Affixer Matrix Tools</button>
+
             <button id="installBtn" class="hdr-btn install-btn" type="button" hidden>Install</button>
             <button id="micBtn" class="hdr-btn mic-btn" type="button" onclick="toggleVoice()" title="Voice Command" aria-label="Voice Command">🎤</button>
         </div>
@@ -2655,7 +2655,7 @@ Readable phone-guide-inspired category cards; original command queue retained.
                 <h2 id="cleanseGuideHeading">Evidence Guide · Cleanse</h2>
                 <p>Record the highest level observed for each characteristic. Lower readings can still matter in Cleanse. Identify thresholds are shown separately and do not change the selected level.</p>
                 <p>Use your contract's required characteristic count. Custom difficulty varies; the queue does not determine when a scan is ready.</p>
-                <button type="button" class="hdr-btn" onclick="scrollToSection('terminalSection')">Jump to command queue</button>
+
             </div>
             <div class="investigation-grid" id="evidenceGrid">
                 <div class="terminal-box investigation-terminal" id="terminalSection">
@@ -2676,29 +2676,9 @@ Readable phone-guide-inspired category cards; original command queue retained.
              [HTML-03] FIELD NOTES REFERENCE WORKSPACE
              Tabbed notes, map picker, spirit-box phrases, and hidden legacy artifact reference.
              ================================================================== -->
-        <section class="fieldnotes-shell info-box" id="fieldnotesSection" aria-labelledby="fieldNotesHeading">
-            <div class="fieldnotes-header">
-                <h3 id="fieldNotesHeading">Affixer Matrix Tools</h3>
-                <div class="fieldnotes-mode-controls" aria-label="Field Notes view controls">
-                    <button id="fieldNotesModeHide" class="fieldnotes-mode-btn secondary" type="button" onclick="toggleFieldNotesWorkspace()" aria-expanded="true">Hide</button>
-                    <button class="fieldnotes-mode-btn" type="button" onclick="scrollToSection('top')" aria-label="Return to top">Top</button>
-                </div>
-            </div>
-
-            <div class="fieldnotes-tabs" role="tablist" aria-label="Field Notes resources">
-                <button id="fieldNotesTabNotes" class="fieldnotes-tab active" type="button" role="tab"
-                    aria-selected="true" aria-controls="fieldNotesPanelNotes" data-fieldnotes-tab="notes"
-                    onclick="setFieldNotesTab('notes')">Notes</button>
-                <button id="fieldNotesTabMaps" class="fieldnotes-tab" type="button" role="tab"
-                    aria-selected="false" aria-controls="mapPickerSection" data-fieldnotes-tab="maps"
-                    onclick="setFieldNotesTab('maps')">Map Picker</button>
-                <button id="fieldNotesTabPhrases" class="fieldnotes-tab" type="button" role="tab"
-                    aria-selected="false" aria-controls="spiritPhrasesSection" data-fieldnotes-tab="phrases"
-                    onclick="setFieldNotesTab('phrases')">Spirit Box</button>
-            </div>
-
-            <div id="fieldNotesPanelNotes" class="fieldnotes-tab-panel" role="tabpanel"
-                aria-labelledby="fieldNotesTabNotes" data-fieldnotes-panel="notes">
+        <section class="static-affixer-notes info-box" id="fieldnotesSection" aria-labelledby="fieldNotesHeading">
+            <h2 id="fieldNotesHeading">Notes</h2>
+            <div id="fieldNotesPanelNotes" class="static-notes-panel" data-fieldnotes-panel="notes">
                 <div class="fieldnotes-grid">
                     <div>
                         <span class="rules-category">Investigation & Evidence</span>
@@ -3210,33 +3190,10 @@ Readable phone-guide-inspired category cards; original command queue retained.
         let fieldNotesCollapsed = false;
 
         function updateFieldNotesView() {
-            const shell = document.getElementById("fieldnotesSection");
-            if (!shell) return;
-
-            shell.classList.toggle("all-mode", fieldNotesMode === "all");
-            shell.classList.toggle("tabs-mode", fieldNotesMode === "tabs");
-            shell.classList.toggle("is-collapsed", fieldNotesCollapsed);
-
-            const tabsBtn = document.getElementById("fieldNotesModeTabs");
-            const allBtn = document.getElementById("fieldNotesModeAll");
-            const hideBtn = document.getElementById("fieldNotesModeHide");
-            if (tabsBtn) tabsBtn.classList.toggle("active", fieldNotesMode === "tabs");
-            if (allBtn) allBtn.classList.toggle("active", fieldNotesMode === "all");
-            if (hideBtn) {
-                hideBtn.textContent = fieldNotesCollapsed ? "Show" : "Hide";
-                hideBtn.setAttribute("aria-expanded", String(!fieldNotesCollapsed));
-            }
-
-            const activeTab = document.querySelector("[data-fieldnotes-tab][aria-selected='true']")?.dataset.fieldnotesTab || "notes";
-            document.querySelectorAll("[data-fieldnotes-panel]").forEach(panel => {
-                const panelHidden = fieldNotesCollapsed || (fieldNotesMode === "tabs" && panel.dataset.fieldnotesPanel !== activeTab);
-                panel.hidden = panelHidden;
-                panel.setAttribute("aria-hidden", String(panelHidden));
-            });
-
-            if (!fieldNotesCollapsed && (fieldNotesMode === "all" || activeTab === "maps")) {
-                requestAnimationFrame(drawWheel);
-            }
+            fieldNotesMode = "tabs";
+            fieldNotesCollapsed = false;
+            const notes = document.getElementById("fieldNotesPanelNotes");
+            if (notes) { notes.hidden = false; notes.removeAttribute("aria-hidden"); }
         }
 
         function setFieldNotesMode(mode) {
@@ -4182,7 +4139,7 @@ Readable phone-guide-inspired category cards; original command queue retained.
             if (type === "Audio" && window.veilwatchResponseAudio) {
                 const audioPanel = createElement("section", "guide-text-panel response-audio-panel");
                 container.appendChild(audioPanel);
-                window.veilwatchResponseAudio.mount(audioPanel, "levels");
+                window.veilwatchResponseAudio.mount(audioPanel, "affixer");
             }
 
             const examples = window.veilwatchEvidenceGuide.examples(type);
@@ -4306,6 +4263,20 @@ Readable phone-guide-inspired category cards; original command queue retained.
             display: none !important;
         }
     </style>
+    <style>
+        /* Permanent notes: four independent columns on wide screens, one on phones. */
+        #fieldnotesSection.static-affixer-notes {
+            box-sizing: border-box; width: 100%; max-width: 1100px;
+            margin: 22px auto 0; padding: 16px; display: block;
+        }
+        .static-affixer-notes > h2 { color: var(--accent); font-size: 1rem; margin: 0 0 12px; }
+        .static-affixer-notes .fieldnotes-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+        .static-affixer-notes .fieldnotes-grid > div { min-width: 0; }
+        .static-affixer-notes .rules-content { font-size: .85rem; line-height: 1.5; }
+        .static-affixer-notes .rules-category { font-size: .8rem; }
+        @media (max-width: 1000px) { .static-affixer-notes .fieldnotes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 650px) { .static-affixer-notes .fieldnotes-grid { grid-template-columns: minmax(0, 1fr); } }
+    </style>
     <script id="tos-all-in-one-affixer-matrix-bridge">
         (() => {
             "use strict";
@@ -4385,7 +4356,7 @@ Readable phone-guide-inspired category cards; original command queue retained.
                     if (saved.fieldNotes) {
                         fieldNotesMode = saved.fieldNotes.mode === "all" ? "all" : "tabs";
                         setFieldNotesTab("notes", { persist: false });
-                        fieldNotesCollapsed = Boolean(saved.fieldNotes.collapsed);
+                        fieldNotesCollapsed = false;
                         updateFieldNotesView();
                     }
 
